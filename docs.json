@@ -25,7 +25,11 @@
       "display": "interactive"
     },
     "examples": {
-      "languages": ["curl", "python", "javascript"]
+      "languages": [
+        "curl",
+        "python",
+        "javascript"
+      ]
     }
   },
   "navigation": {
@@ -35,8 +39,14 @@
         "default": true,
         "navbar": {
           "links": [
-            { "label": "Pricing", "href": "https://ipcrazy.com/pricing" },
-            { "label": "IP Tools", "href": "https://ipcrazy.com/tools" }
+            {
+              "label": "Pricing",
+              "href": "https://ipcrazy.com/pricing"
+            },
+            {
+              "label": "IP Tools",
+              "href": "https://ipcrazy.com/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -49,31 +59,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "Website", "href": "https://ipcrazy.com" },
-                { "label": "Pricing", "href": "https://ipcrazy.com/pricing" },
-                { "label": "IP Tools", "href": "https://ipcrazy.com/tools" },
-                { "label": "Blog", "href": "https://ipcrazy.com/blog" }
+                {
+                  "label": "Website",
+                  "href": "https://ipcrazy.com"
+                },
+                {
+                  "label": "Pricing",
+                  "href": "https://ipcrazy.com/pricing"
+                },
+                {
+                  "label": "IP Tools",
+                  "href": "https://ipcrazy.com/tools"
+                },
+                {
+                  "label": "Blog",
+                  "href": "https://ipcrazy.com/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "Legal",
               "items": [
-                { "label": "User Agreement", "href": "https://ipcrazy.com/terms-of-service" },
-                { "label": "Product Agreement", "href": "https://ipcrazy.com/product-agreement" },
-                { "label": "Privacy Policy", "href": "https://ipcrazy.com/privacy-policy" }
+                {
+                  "label": "User Agreement",
+                  "href": "https://ipcrazy.com/terms-of-service"
+                },
+                {
+                  "label": "Product Agreement",
+                  "href": "https://ipcrazy.com/product-agreement"
+                },
+                {
+                  "label": "Privacy Policy",
+                  "href": "https://ipcrazy.com/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "Get started", "pages": ["index", "quickstart"] },
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "quickstart"
+            ]
+          },
           {
             "group": "Dynamic IP",
-            "pages": ["products/dynamic-residential", "products/unlimited-residential"]
+            "pages": [
+              "products/dynamic-residential",
+              "products/unlimited-residential"
+            ]
           },
           {
             "group": "Static IP",
-            "pages": ["products/static-residential", "products/static-native", "products/carrier-native"]
+            "pages": [
+              "products/static-residential",
+              "products/static-native",
+              "products/carrier-native"
+            ]
           },
           {
             "group": "Guides",
@@ -87,11 +135,17 @@
           {
             "group": "API reference",
             "openapi": "api-reference/openapi.json",
-            "pages": ["api-reference/overview", "api-reference/access"]
+            "pages": [
+              "api-reference/overview",
+              "api-reference/access"
+            ]
           },
           {
             "group": "Policies",
-            "pages": ["policies/after-sales", "policies/acceptable-use"]
+            "pages": [
+              "policies/after-sales",
+              "policies/acceptable-use"
+            ]
           }
         ]
       },
@@ -99,8 +153,14 @@
         "language": "es",
         "navbar": {
           "links": [
-            { "label": "Precios", "href": "https://ipcrazy.com/es/pricing" },
-            { "label": "Herramientas IP", "href": "https://ipcrazy.com/es/tools" }
+            {
+              "label": "Precios",
+              "href": "https://ipcrazy.com/es/pricing"
+            },
+            {
+              "label": "Herramientas IP",
+              "href": "https://ipcrazy.com/es/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -113,31 +173,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "Sitio web", "href": "https://ipcrazy.com/es" },
-                { "label": "Precios", "href": "https://ipcrazy.com/es/pricing" },
-                { "label": "Herramientas IP", "href": "https://ipcrazy.com/es/tools" },
-                { "label": "Blog", "href": "https://ipcrazy.com/es/blog" }
+                {
+                  "label": "Sitio web",
+                  "href": "https://ipcrazy.com/es"
+                },
+                {
+                  "label": "Precios",
+                  "href": "https://ipcrazy.com/es/pricing"
+                },
+                {
+                  "label": "Herramientas IP",
+                  "href": "https://ipcrazy.com/es/tools"
+                },
+                {
+                  "label": "Blog",
+                  "href": "https://ipcrazy.com/es/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "Legal",
               "items": [
-                { "label": "Acuerdo de usuario", "href": "https://ipcrazy.com/es/terms-of-service" },
-                { "label": "Acuerdo de producto", "href": "https://ipcrazy.com/es/product-agreement" },
-                { "label": "Política de privacidad", "href": "https://ipcrazy.com/es/privacy-policy" }
+                {
+                  "label": "Acuerdo de usuario",
+                  "href": "https://ipcrazy.com/es/terms-of-service"
+                },
+                {
+                  "label": "Acuerdo de producto",
+                  "href": "https://ipcrazy.com/es/product-agreement"
+                },
+                {
+                  "label": "Política de privacidad",
+                  "href": "https://ipcrazy.com/es/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "Primeros pasos", "pages": ["es/index", "es/quickstart"] },
+          {
+            "group": "Primeros pasos",
+            "pages": [
+              "es/index",
+              "es/quickstart"
+            ]
+          },
           {
             "group": "IP Dinámica",
-            "pages": ["es/products/dynamic-residential", "es/products/unlimited-residential"]
+            "pages": [
+              "es/products/dynamic-residential",
+              "es/products/unlimited-residential"
+            ]
           },
           {
             "group": "IP Estática",
-            "pages": ["es/products/static-residential", "es/products/static-native", "es/products/carrier-native"]
+            "pages": [
+              "es/products/static-residential",
+              "es/products/static-native",
+              "es/products/carrier-native"
+            ]
           },
           {
             "group": "Guías",
@@ -151,11 +249,17 @@
           {
             "group": "Referencia de API",
             "openapi": "api-reference/openapi.json",
-            "pages": ["es/api-reference/overview", "es/api-reference/access"]
+            "pages": [
+              "es/api-reference/overview",
+              "es/api-reference/access"
+            ]
           },
           {
             "group": "Políticas",
-            "pages": ["es/policies/after-sales", "es/policies/acceptable-use"]
+            "pages": [
+              "es/policies/after-sales",
+              "es/policies/acceptable-use"
+            ]
           }
         ]
       },
@@ -163,8 +267,14 @@
         "language": "de",
         "navbar": {
           "links": [
-            { "label": "Preise", "href": "https://ipcrazy.com/de/pricing" },
-            { "label": "IP-Tools", "href": "https://ipcrazy.com/de/tools" }
+            {
+              "label": "Preise",
+              "href": "https://ipcrazy.com/de/pricing"
+            },
+            {
+              "label": "IP-Tools",
+              "href": "https://ipcrazy.com/de/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -177,31 +287,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "Website", "href": "https://ipcrazy.com/de" },
-                { "label": "Preise", "href": "https://ipcrazy.com/de/pricing" },
-                { "label": "IP-Tools", "href": "https://ipcrazy.com/de/tools" },
-                { "label": "Blog", "href": "https://ipcrazy.com/de/blog" }
+                {
+                  "label": "Website",
+                  "href": "https://ipcrazy.com/de"
+                },
+                {
+                  "label": "Preise",
+                  "href": "https://ipcrazy.com/de/pricing"
+                },
+                {
+                  "label": "IP-Tools",
+                  "href": "https://ipcrazy.com/de/tools"
+                },
+                {
+                  "label": "Blog",
+                  "href": "https://ipcrazy.com/de/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "Rechtliches",
               "items": [
-                { "label": "Nutzungsbedingungen", "href": "https://ipcrazy.com/de/terms-of-service" },
-                { "label": "Produktvereinbarung", "href": "https://ipcrazy.com/de/product-agreement" },
-                { "label": "Datenschutz", "href": "https://ipcrazy.com/de/privacy-policy" }
+                {
+                  "label": "Nutzungsbedingungen",
+                  "href": "https://ipcrazy.com/de/terms-of-service"
+                },
+                {
+                  "label": "Produktvereinbarung",
+                  "href": "https://ipcrazy.com/de/product-agreement"
+                },
+                {
+                  "label": "Datenschutz",
+                  "href": "https://ipcrazy.com/de/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "Erste Schritte", "pages": ["de/index", "de/quickstart"] },
+          {
+            "group": "Erste Schritte",
+            "pages": [
+              "de/index",
+              "de/quickstart"
+            ]
+          },
           {
             "group": "Dynamische IP",
-            "pages": ["de/products/dynamic-residential", "de/products/unlimited-residential"]
+            "pages": [
+              "de/products/dynamic-residential",
+              "de/products/unlimited-residential"
+            ]
           },
           {
             "group": "Statische IP",
-            "pages": ["de/products/static-residential", "de/products/static-native", "de/products/carrier-native"]
+            "pages": [
+              "de/products/static-residential",
+              "de/products/static-native",
+              "de/products/carrier-native"
+            ]
           },
           {
             "group": "Anleitungen",
@@ -215,11 +363,17 @@
           {
             "group": "API-Referenz",
             "openapi": "api-reference/openapi.json",
-            "pages": ["de/api-reference/overview", "de/api-reference/access"]
+            "pages": [
+              "de/api-reference/overview",
+              "de/api-reference/access"
+            ]
           },
           {
             "group": "Richtlinien",
-            "pages": ["de/policies/after-sales", "de/policies/acceptable-use"]
+            "pages": [
+              "de/policies/after-sales",
+              "de/policies/acceptable-use"
+            ]
           }
         ]
       },
@@ -227,8 +381,14 @@
         "language": "fr",
         "navbar": {
           "links": [
-            { "label": "Tarifs", "href": "https://ipcrazy.com/fr/pricing" },
-            { "label": "Outils IP", "href": "https://ipcrazy.com/fr/tools" }
+            {
+              "label": "Tarifs",
+              "href": "https://ipcrazy.com/fr/pricing"
+            },
+            {
+              "label": "Outils IP",
+              "href": "https://ipcrazy.com/fr/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -241,31 +401,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "Site web", "href": "https://ipcrazy.com/fr" },
-                { "label": "Tarifs", "href": "https://ipcrazy.com/fr/pricing" },
-                { "label": "Outils IP", "href": "https://ipcrazy.com/fr/tools" },
-                { "label": "Blog", "href": "https://ipcrazy.com/fr/blog" }
+                {
+                  "label": "Site web",
+                  "href": "https://ipcrazy.com/fr"
+                },
+                {
+                  "label": "Tarifs",
+                  "href": "https://ipcrazy.com/fr/pricing"
+                },
+                {
+                  "label": "Outils IP",
+                  "href": "https://ipcrazy.com/fr/tools"
+                },
+                {
+                  "label": "Blog",
+                  "href": "https://ipcrazy.com/fr/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "Mentions légales",
               "items": [
-                { "label": "Conditions d'utilisation", "href": "https://ipcrazy.com/fr/terms-of-service" },
-                { "label": "Accord produit", "href": "https://ipcrazy.com/fr/product-agreement" },
-                { "label": "Politique de confidentialité", "href": "https://ipcrazy.com/fr/privacy-policy" }
+                {
+                  "label": "Conditions d'utilisation",
+                  "href": "https://ipcrazy.com/fr/terms-of-service"
+                },
+                {
+                  "label": "Accord produit",
+                  "href": "https://ipcrazy.com/fr/product-agreement"
+                },
+                {
+                  "label": "Politique de confidentialité",
+                  "href": "https://ipcrazy.com/fr/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "Démarrage", "pages": ["fr/index", "fr/quickstart"] },
+          {
+            "group": "Démarrage",
+            "pages": [
+              "fr/index",
+              "fr/quickstart"
+            ]
+          },
           {
             "group": "IP Dynamique",
-            "pages": ["fr/products/dynamic-residential", "fr/products/unlimited-residential"]
+            "pages": [
+              "fr/products/dynamic-residential",
+              "fr/products/unlimited-residential"
+            ]
           },
           {
             "group": "IP Statique",
-            "pages": ["fr/products/static-residential", "fr/products/static-native", "fr/products/carrier-native"]
+            "pages": [
+              "fr/products/static-residential",
+              "fr/products/static-native",
+              "fr/products/carrier-native"
+            ]
           },
           {
             "group": "Guides",
@@ -279,11 +477,17 @@
           {
             "group": "Référence API",
             "openapi": "api-reference/openapi.json",
-            "pages": ["fr/api-reference/overview", "fr/api-reference/access"]
+            "pages": [
+              "fr/api-reference/overview",
+              "fr/api-reference/access"
+            ]
           },
           {
             "group": "Politiques",
-            "pages": ["fr/policies/after-sales", "fr/policies/acceptable-use"]
+            "pages": [
+              "fr/policies/after-sales",
+              "fr/policies/acceptable-use"
+            ]
           }
         ]
       },
@@ -291,8 +495,14 @@
         "language": "ja",
         "navbar": {
           "links": [
-            { "label": "料金", "href": "https://ipcrazy.com/ja/pricing" },
-            { "label": "IP ツール", "href": "https://ipcrazy.com/ja/tools" }
+            {
+              "label": "料金",
+              "href": "https://ipcrazy.com/ja/pricing"
+            },
+            {
+              "label": "IP ツール",
+              "href": "https://ipcrazy.com/ja/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -305,31 +515,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "公式サイト", "href": "https://ipcrazy.com/ja" },
-                { "label": "料金", "href": "https://ipcrazy.com/ja/pricing" },
-                { "label": "IP ツール", "href": "https://ipcrazy.com/ja/tools" },
-                { "label": "ブログ", "href": "https://ipcrazy.com/ja/blog" }
+                {
+                  "label": "公式サイト",
+                  "href": "https://ipcrazy.com/ja"
+                },
+                {
+                  "label": "料金",
+                  "href": "https://ipcrazy.com/ja/pricing"
+                },
+                {
+                  "label": "IP ツール",
+                  "href": "https://ipcrazy.com/ja/tools"
+                },
+                {
+                  "label": "ブログ",
+                  "href": "https://ipcrazy.com/ja/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "法務・規約",
               "items": [
-                { "label": "利用規約", "href": "https://ipcrazy.com/ja/terms-of-service" },
-                { "label": "製品契約", "href": "https://ipcrazy.com/ja/product-agreement" },
-                { "label": "プライバシーポリシー", "href": "https://ipcrazy.com/ja/privacy-policy" }
+                {
+                  "label": "利用規約",
+                  "href": "https://ipcrazy.com/ja/terms-of-service"
+                },
+                {
+                  "label": "製品契約",
+                  "href": "https://ipcrazy.com/ja/product-agreement"
+                },
+                {
+                  "label": "プライバシーポリシー",
+                  "href": "https://ipcrazy.com/ja/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "はじめに", "pages": ["ja/index", "ja/quickstart"] },
+          {
+            "group": "はじめに",
+            "pages": [
+              "ja/index",
+              "ja/quickstart"
+            ]
+          },
           {
             "group": "動的 IP",
-            "pages": ["ja/products/dynamic-residential", "ja/products/unlimited-residential"]
+            "pages": [
+              "ja/products/dynamic-residential",
+              "ja/products/unlimited-residential"
+            ]
           },
           {
             "group": "静的 IP",
-            "pages": ["ja/products/static-residential", "ja/products/static-native", "ja/products/carrier-native"]
+            "pages": [
+              "ja/products/static-residential",
+              "ja/products/static-native",
+              "ja/products/carrier-native"
+            ]
           },
           {
             "group": "ガイド",
@@ -343,11 +591,17 @@
           {
             "group": "API リファレンス",
             "openapi": "api-reference/openapi.json",
-            "pages": ["ja/api-reference/overview", "ja/api-reference/access"]
+            "pages": [
+              "ja/api-reference/overview",
+              "ja/api-reference/access"
+            ]
           },
           {
             "group": "ポリシー",
-            "pages": ["ja/policies/after-sales", "ja/policies/acceptable-use"]
+            "pages": [
+              "ja/policies/after-sales",
+              "ja/policies/acceptable-use"
+            ]
           }
         ]
       },
@@ -355,8 +609,14 @@
         "language": "pt",
         "navbar": {
           "links": [
-            { "label": "Preços", "href": "https://ipcrazy.com/pt/pricing" },
-            { "label": "Ferramentas IP", "href": "https://ipcrazy.com/pt/tools" }
+            {
+              "label": "Preços",
+              "href": "https://ipcrazy.com/pt/pricing"
+            },
+            {
+              "label": "Ferramentas IP",
+              "href": "https://ipcrazy.com/pt/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -369,31 +629,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "Site", "href": "https://ipcrazy.com/pt" },
-                { "label": "Preços", "href": "https://ipcrazy.com/pt/pricing" },
-                { "label": "Ferramentas IP", "href": "https://ipcrazy.com/pt/tools" },
-                { "label": "Blog", "href": "https://ipcrazy.com/pt/blog" }
+                {
+                  "label": "Site",
+                  "href": "https://ipcrazy.com/pt"
+                },
+                {
+                  "label": "Preços",
+                  "href": "https://ipcrazy.com/pt/pricing"
+                },
+                {
+                  "label": "Ferramentas IP",
+                  "href": "https://ipcrazy.com/pt/tools"
+                },
+                {
+                  "label": "Blog",
+                  "href": "https://ipcrazy.com/pt/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "Jurídico",
               "items": [
-                { "label": "Termos de Uso", "href": "https://ipcrazy.com/pt/terms-of-service" },
-                { "label": "Contrato de Produto", "href": "https://ipcrazy.com/pt/product-agreement" },
-                { "label": "Política de Privacidade", "href": "https://ipcrazy.com/pt/privacy-policy" }
+                {
+                  "label": "Termos de Uso",
+                  "href": "https://ipcrazy.com/pt/terms-of-service"
+                },
+                {
+                  "label": "Contrato de Produto",
+                  "href": "https://ipcrazy.com/pt/product-agreement"
+                },
+                {
+                  "label": "Política de Privacidade",
+                  "href": "https://ipcrazy.com/pt/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "Começar", "pages": ["pt/index", "pt/quickstart"] },
+          {
+            "group": "Começar",
+            "pages": [
+              "pt/index",
+              "pt/quickstart"
+            ]
+          },
           {
             "group": "IP Dinâmico",
-            "pages": ["pt/products/dynamic-residential", "pt/products/unlimited-residential"]
+            "pages": [
+              "pt/products/dynamic-residential",
+              "pt/products/unlimited-residential"
+            ]
           },
           {
             "group": "IP Estático",
-            "pages": ["pt/products/static-residential", "pt/products/static-native", "pt/products/carrier-native"]
+            "pages": [
+              "pt/products/static-residential",
+              "pt/products/static-native",
+              "pt/products/carrier-native"
+            ]
           },
           {
             "group": "Guias",
@@ -407,11 +705,17 @@
           {
             "group": "Referência da API",
             "openapi": "api-reference/openapi.json",
-            "pages": ["pt/api-reference/overview", "pt/api-reference/access"]
+            "pages": [
+              "pt/api-reference/overview",
+              "pt/api-reference/access"
+            ]
           },
           {
             "group": "Políticas",
-            "pages": ["pt/policies/after-sales", "pt/policies/acceptable-use"]
+            "pages": [
+              "pt/policies/after-sales",
+              "pt/policies/acceptable-use"
+            ]
           }
         ]
       },
@@ -419,8 +723,14 @@
         "language": "cn",
         "navbar": {
           "links": [
-            { "label": "价格", "href": "https://ipcrazy.com/zh/pricing" },
-            { "label": "IP 工具", "href": "https://ipcrazy.com/zh/tools" }
+            {
+              "label": "价格",
+              "href": "https://ipcrazy.com/zh/pricing"
+            },
+            {
+              "label": "IP 工具",
+              "href": "https://ipcrazy.com/zh/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -433,31 +743,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "官网", "href": "https://ipcrazy.com/zh" },
-                { "label": "价格", "href": "https://ipcrazy.com/zh/pricing" },
-                { "label": "IP 工具", "href": "https://ipcrazy.com/zh/tools" },
-                { "label": "博客", "href": "https://ipcrazy.com/zh/blog" }
+                {
+                  "label": "官网",
+                  "href": "https://ipcrazy.com/zh"
+                },
+                {
+                  "label": "价格",
+                  "href": "https://ipcrazy.com/zh/pricing"
+                },
+                {
+                  "label": "IP 工具",
+                  "href": "https://ipcrazy.com/zh/tools"
+                },
+                {
+                  "label": "博客",
+                  "href": "https://ipcrazy.com/zh/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "法律与协议",
               "items": [
-                { "label": "用户协议", "href": "https://ipcrazy.com/zh/terms-of-service" },
-                { "label": "产品协议", "href": "https://ipcrazy.com/zh/product-agreement" },
-                { "label": "隐私协议", "href": "https://ipcrazy.com/zh/privacy-policy" }
+                {
+                  "label": "用户协议",
+                  "href": "https://ipcrazy.com/zh/terms-of-service"
+                },
+                {
+                  "label": "产品协议",
+                  "href": "https://ipcrazy.com/zh/product-agreement"
+                },
+                {
+                  "label": "隐私协议",
+                  "href": "https://ipcrazy.com/zh/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "开始使用", "pages": ["cn/index", "cn/quickstart"] },
+          {
+            "group": "开始使用",
+            "pages": [
+              "cn/index",
+              "cn/quickstart"
+            ]
+          },
           {
             "group": "动态 IP",
-            "pages": ["cn/products/dynamic-residential", "cn/products/unlimited-residential"]
+            "pages": [
+              "cn/products/dynamic-residential",
+              "cn/products/unlimited-residential"
+            ]
           },
           {
             "group": "静态 IP",
-            "pages": ["cn/products/static-residential", "cn/products/static-native", "cn/products/carrier-native"]
+            "pages": [
+              "cn/products/static-residential",
+              "cn/products/static-native",
+              "cn/products/carrier-native"
+            ]
           },
           {
             "group": "使用指南",
@@ -471,11 +819,17 @@
           {
             "group": "API 参考",
             "openapi": "cn/api-reference/openapi.json",
-            "pages": ["cn/api-reference/overview", "cn/api-reference/access"]
+            "pages": [
+              "cn/api-reference/overview",
+              "cn/api-reference/access"
+            ]
           },
           {
             "group": "政策与合规",
-            "pages": ["cn/policies/after-sales", "cn/policies/acceptable-use"]
+            "pages": [
+              "cn/policies/after-sales",
+              "cn/policies/acceptable-use"
+            ]
           }
         ]
       },
@@ -483,8 +837,14 @@
         "language": "ko",
         "navbar": {
           "links": [
-            { "label": "요금", "href": "https://ipcrazy.com/ko/pricing" },
-            { "label": "IP 도구", "href": "https://ipcrazy.com/ko/tools" }
+            {
+              "label": "요금",
+              "href": "https://ipcrazy.com/ko/pricing"
+            },
+            {
+              "label": "IP 도구",
+              "href": "https://ipcrazy.com/ko/tools"
+            }
           ],
           "primary": {
             "type": "button",
@@ -497,31 +857,69 @@
             {
               "header": "ipcrazy",
               "items": [
-                { "label": "웹사이트", "href": "https://ipcrazy.com/ko" },
-                { "label": "요금", "href": "https://ipcrazy.com/ko/pricing" },
-                { "label": "IP 도구", "href": "https://ipcrazy.com/ko/tools" },
-                { "label": "블로그", "href": "https://ipcrazy.com/ko/blog" }
+                {
+                  "label": "웹사이트",
+                  "href": "https://ipcrazy.com/ko"
+                },
+                {
+                  "label": "요금",
+                  "href": "https://ipcrazy.com/ko/pricing"
+                },
+                {
+                  "label": "IP 도구",
+                  "href": "https://ipcrazy.com/ko/tools"
+                },
+                {
+                  "label": "블로그",
+                  "href": "https://ipcrazy.com/ko/blog"
+                },
+                {
+                  "label": "hi@ipcrazy.com",
+                  "href": "mailto:hi@ipcrazy.com"
+                }
               ]
             },
             {
               "header": "법적 고지",
               "items": [
-                { "label": "이용약관", "href": "https://ipcrazy.com/ko/terms-of-service" },
-                { "label": "제품 계약", "href": "https://ipcrazy.com/ko/product-agreement" },
-                { "label": "개인정보처리방침", "href": "https://ipcrazy.com/ko/privacy-policy" }
+                {
+                  "label": "이용약관",
+                  "href": "https://ipcrazy.com/ko/terms-of-service"
+                },
+                {
+                  "label": "제품 계약",
+                  "href": "https://ipcrazy.com/ko/product-agreement"
+                },
+                {
+                  "label": "개인정보처리방침",
+                  "href": "https://ipcrazy.com/ko/privacy-policy"
+                }
               ]
             }
           ]
         },
         "groups": [
-          { "group": "시작하기", "pages": ["ko/index", "ko/quickstart"] },
+          {
+            "group": "시작하기",
+            "pages": [
+              "ko/index",
+              "ko/quickstart"
+            ]
+          },
           {
             "group": "동적 IP",
-            "pages": ["ko/products/dynamic-residential", "ko/products/unlimited-residential"]
+            "pages": [
+              "ko/products/dynamic-residential",
+              "ko/products/unlimited-residential"
+            ]
           },
           {
             "group": "정적 IP",
-            "pages": ["ko/products/static-residential", "ko/products/static-native", "ko/products/carrier-native"]
+            "pages": [
+              "ko/products/static-residential",
+              "ko/products/static-native",
+              "ko/products/carrier-native"
+            ]
           },
           {
             "group": "가이드",
@@ -535,15 +933,20 @@
           {
             "group": "API 레퍼런스",
             "openapi": "api-reference/openapi.json",
-            "pages": ["ko/api-reference/overview", "ko/api-reference/access"]
+            "pages": [
+              "ko/api-reference/overview",
+              "ko/api-reference/access"
+            ]
           },
           {
             "group": "정책",
-            "pages": ["ko/policies/after-sales", "ko/policies/acceptable-use"]
+            "pages": [
+              "ko/policies/after-sales",
+              "ko/policies/acceptable-use"
+            ]
           }
         ]
       }
     ]
   }
 }
-
