@@ -1,43 +1,44 @@
 ---
 title: 快速开始
-description: 从注册账户到发出第一次代理请求。
+description: 从注册账号到发出第一次 HTTP(S) / SOCKS5 代理请求与出口自检。
 ---
 
 <Steps>
   <Step title="注册并验证账户">
-    在 [ipcrazy.com](https://ipcrazy.com/zh/dashboard) 用邮箱注册，并打开验证邮件中的链接。创建 API 密钥等操作需要先完成邮箱验证。
+    前往 [ipcrazy.com](https://ipcrazy.com/zh/dashboard) 通过邮箱密码、**Google** 或 **GitHub** 注册登录。完成邮箱验证后可开启 API Key 管理，并接收充值到账、订单扣款及修改密码等安全邮件提醒。
   </Step>
-  <Step title="钱包充值">
-    在控制台打开**钱包与流水**，选择金额和支付方式。充值表单会列出当前可用的支付方式。支付网关确认到账后，余额以美元入账。详见[钱包与订单](/cn/guides/wallet-and-orders)。
+  <Step title="为美元钱包充值">
+    在控制台打开 **钱包**，选择充值金额并任选 **PayPal**、**USDT（TRC20）**、**支付宝** 或 **微信支付（KyrenPay）** 完成付款。渠道确认到账后美元余额自动入账。详见 [钱包与订单](/cn/guides/wallet-and-orders)。
   </Step>
-  <Step title="购买产品">
-    在侧栏**选购产品**下选择：
+  <Step title="选购动态 IP 或静态 IP">
+    在控制台进入 **选购产品**，先选择大类再按档位下单：
 
-    - **动态住宅**：选择流量包。
-    - **静态住宅**或**静态原生**：选择地区、每个地区的数量和租期。
+    - **动态 IP**：直接购买 **按流量动态住宅**（`2 / 10 / 50 / 100 GB`，30 天有效），或联系客服开通 **不限流量独享带宽**（`10–1,000 Mbps`）。
+    - **静态 IP**：按业务需求切换 **标准静态 ISP**（50 地区，7/30 天）、**原生静态 ISP**（79 地区，7/30/90 天）或 **运营商原生 ISP**（美国一级宽带 ASN，7/30/90 天），选择地区、数量与租期下单。
 
-    订单从钱包余额支付。静态 IP 按地区分别采购与交付，未能交付的数量对应金额自动退回钱包。
+    订单从美元钱包直付。静态 IP 按所选租期实时核验库存，若部分节点无法交付，对应金额自动原路退回钱包。
   </Step>
-  <Step title="获取连接信息">
-    - **动态住宅**：打开**我的产品 → 动态住宅**，选择子账号、地区、IP 模式（轮换或粘性）和协议，生成连接信息。详见[动态连接](/cn/guides/dynamic-connections)。
-    - **静态 IP**：打开**我的产品 → 静态住宅**或**我的产品 → 静态原生**，在对应 IP 上点击**连接信息**。详见[静态 IP](/cn/guides/static-ips)。
+  <Step title="获取白标网关连接凭证">
+    - **动态 IP**：进入 **我的产品 → 动态 IP**，选择子账号、目标地区、会话模式（轮换或 1–120 分钟粘性）与协议（`HTTP` / `SOCKS5`），即可生成 `gate.ipcrazy.com:2000` 接入信息。详见 [动态连接](/cn/guides/dynamic-connections)。
+    - **静态 IP**：进入 **我的产品 → 静态 IP**（按标准 / 原生 / 运营商原生分栏），点击目标节点的 **连接凭证** 即可查看 `static.ipcrazy.com:6616` 专属账号密码。详见 [静态 IP](/cn/guides/static-ips)。
   </Step>
-  <Step title="发送测试请求">
-    在运行程序的机器上把连接信息设为环境变量，然后带超时发送一次请求：
+  <Step title="发起实测请求与上线自检">
+    将凭证写入运行环境的环境变量后，带超时发起一次测试请求：
 
     ```bash
+    # 动态住宅统一入口 gate.ipcrazy.com:2000；静态 ISP 专线入口 static.ipcrazy.com:6616
     curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
       --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
       --max-time 30 --fail --silent --show-error \
-      "https://api.ipify.org"
+      "https://ipcrazy.com/api/v1/ip"
     ```
 
-    返回结果是测试服务看到的出口 IP。更多语言见[代码示例](/cn/guides/code-examples)。
+    使用 SOCKS5 时请务必写成 `socks5h://` 以强制远端 DNS 解析。上线前建议顺手用免费 [IP 诊断工具](https://ipcrazy.com/zh/tools) 完成代理测速、16 项黑名单与 WebRTC/DNS 泄漏检测。更多语言示例见 [代码示例](/cn/guides/code-examples)。
   </Step>
 </Steps>
 
 <Warning>
-  不要把代理密码写进源代码、截图、埋点或客服消息。控制台只在你点击时显示连接信息，不会保存在浏览器中。
+  切勿将代理密码写入源代码、公开仓库、截图或客服消息中。控制台仅在你主动点击查看时实时拉取凭证，不在浏览器本地持久化存储。
 </Warning>
 
-本页命令使用 Bash、zsh 等 POSIX shell，不是 PowerShell 语法。
+本页命令基于 POSIX Shell（Bash / zsh）语法。

@@ -1,37 +1,47 @@
 ---
-title: Dynamic residential
-description: Rotating or sticky residential exits, billed by traffic.
+title: Dynamic Residential (By GB)
+description: City-accurate rotating or 1–120 min sticky residential exits across 229 countries, billed strictly by GB.
 ---
 
-Dynamic residential proxies route each request through a residential exit in the region you choose. Use rotating mode for independent requests, or a sticky session when a short workflow needs the same exit for a while.
+Dynamic Residential (By GB) routes each request through a global consumer home broadband pool across **229 countries and regions**. Use per-request rotation for concurrent public-data collection, or enable a **1–120 minute sticky session** for multi-step storefront flows—all through the unified white-label gateway `gate.ipcrazy.com:2000`.
 
-## At a glance
+## Specifications at a glance
 
-| | |
+| Parameter | Specification |
 | --- | --- |
-| Billing | Traffic packages in GB, each valid for a fixed number of days (currently 30) |
-| Protocols | HTTP (also for HTTPS destinations) and SOCKS5 |
-| IP mode | Rotating, or sticky for 1–120 minutes |
-| Region | Any region, or a country, state and city where available |
-| Usage | Daily usage per sub-account, exportable as CSV |
+| **Gateway** | `gate.ipcrazy.com:2000` (white-label direct entry) |
+| **Coverage** | **229 countries & regions** with country, state/province and city targeting |
+| **Protocols** | `HTTP(S)` and `SOCKS5` (`socks5h://` recommended for remote DNS) |
+| **Session mode** | Per-request rotation, or sticky sessions from **1 to 120 minutes** |
+| **Billing unit** | Prepaid GB traffic packages, each valid for **30 days** |
+| **Usage reporting** | Daily usage per sub-account (UTC+8), exportable as CSV |
 
-Current packages and USD prices are on the [pricing page](https://ipcrazy.com/pricing) and in the console under **Buy products → Dynamic residential**.
+## Live traffic packages
 
-## How traffic works
+| Package | Traffic | Validity | Reference price (USD) | Effective rate |
+| --- | --- | --- | --- | --- |
+| `DYNAMIC_2GB_30D_V1` | 2 GB | 30 days | **$5.98** | $2.99 / GB |
+| `DYNAMIC_10GB_30D_V1` | 10 GB | 30 days | **$21.90** | $2.19 / GB |
+| `DYNAMIC_50GB_30D_V1` | 50 GB | 30 days | **$89.50** | $1.79 / GB |
+| `DYNAMIC_100GB_30D_V1` | 100 GB | 30 days | **$169.00** | $1.69 / GB |
 
-- Buying a package grants its traffic to your dynamic sub-account. Your first purchase creates the sub-account automatically.
-- When you hold several packages, traffic is deducted from the one that expires first.
-- Only packages that are unexpired and not revoked count toward your available traffic.
-- A sub-account is paused when it has no traffic left or its packages have expired, and resumes when new traffic is granted.
-- Usage figures come from the network provider's verified data and can lag by a short time.
+Live prices are always confirmed in the console under **Buy products → Dynamic IP** and on the [pricing page](https://ipcrazy.com/pricing).
+
+## How traffic batches work
+
+- Purchasing a package credits its GB allowance to your dynamic sub-account. Your first purchase provisions the sub-account automatically.
+- When you hold multiple active packages, usage is deducted from the batch that **expires earliest**.
+- Only unexpired, active packages count toward available traffic; unused traffic expires after its 30-day window and does not roll over.
+- A sub-account pauses automatically when remaining traffic reaches zero or expires, and resumes immediately once new traffic is added.
+- Usage figures include connection establishment, TLS handshakes, relay payload and retries, and sync from verified network provider telemetry.
 
 <Note>
-  Sticky sessions keep the same exit for the window you choose but do not guarantee a permanent IP. If you need a fixed IP, use [static residential](/products/static-residential) or [static native](/products/static-native).
+  Sticky sessions aim to hold one exit during your chosen window (1–120 minutes) but do not guarantee a permanent IP. For long-lived account identity, choose [Standard Static ISP](/products/static-residential), [Native Static ISP](/products/static-native) or [Carrier Native ISP](/products/carrier-native). For multi-terabyte workloads (> 1 TB/month), see [Unlimited Bandwidth Residential](/products/unlimited-residential).
 </Note>
 
 ## Limitations
 
-- Creating additional sub-accounts or moving traffic between sub-accounts is not self-service.
-- Proxy traffic goes directly from your software to the proxy entry, so ipcrazy has no per-request logs. Only daily usage is available.
+- Creating additional sub-accounts or transferring traffic between sub-accounts is not self-service.
+- Proxy traffic flows directly from your client to `gate.ipcrazy.com:2000`; ipcrazy does not intercept traffic or store per-request logs—only daily aggregated usage is recorded.
 
-Next: [generate connection details](/guides/dynamic-connections).
+Next: [Generate dynamic connection details](/guides/dynamic-connections).

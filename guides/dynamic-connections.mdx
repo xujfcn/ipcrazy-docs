@@ -3,7 +3,7 @@ title: Dynamic connections
 description: Generate connection details for a dynamic residential sub-account.
 ---
 
-Dynamic residential connection details are generated per request in the console. Your software then connects to the proxy entry directly.
+Dynamic residential connection details are generated per request in the console and route directly through our white-label gateway **`gate.ipcrazy.com:2000`**. Your software connects to the gateway directly—proxy traffic never passes through ipcrazy's web or console servers.
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ The **My products → Dynamic residential** page shows your setup progress. You 
     Open **My products → Dynamic residential** and pick a sub-account under **Connection details**. Only active sub-accounts with traffic left are listed.
   </Step>
   <Step title="Choose a region">
-    Leave **Any region**, or choose a country. Where available you can narrow it down to a state or province and a city.
+    Leave **Any region**, or target down to **229 countries**, plus state/province and city where available.
   </Step>
   <Step title="Choose the IP mode">
     - **Rotating**: the exit can change between requests.
@@ -42,7 +42,7 @@ Generated details apply to the settings you chose. Generate new details whenever
 
 ## SOCKS5 and DNS
 
-Use `socks5h://` so that destination hostnames are resolved at the proxy, as with the HTTP proxy. Plain `socks5://` resolves names on your own machine.
+Use `socks5h://` so that destination hostnames are resolved remotely at the proxy (matching HTTP proxy behavior). Plain `socks5://` resolves DNS on your local machine and can cause regional DNS leaks. Verify your setup anytime with our free [DNS Leak Test](https://ipcrazy.com/tools/dns-leak-test) and [Proxy Checker](https://ipcrazy.com/tools/proxy-checker).
 
 ## Usage
 

@@ -26,6 +26,7 @@ index.mdx, quickstart.mdx   English pages (default language)
 products/ guides/ policies/ api-reference/
 cn/                         Chinese pages, same paths under cn/
 api-reference/openapi.json  OpenAPI spec for the public API endpoints
+cn/api-reference/openapi.json  The same spec with Chinese descriptions; keep both in sync
 logo/, favicon.svg          Brand assets
 ```
 

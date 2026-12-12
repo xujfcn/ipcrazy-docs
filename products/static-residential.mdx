@@ -1,33 +1,34 @@
 ---
-title: Static residential
-description: Fixed residential (ISP) IPs for long-running workflows.
+title: Standard Static ISP
+description: Cost-effective dedicated static ISP exits across 50 regions with 7 or 30-day terms and volume tier discounts.
 ---
 
-Static residential proxies give you a fixed residential exit for the whole term. Use them when a workflow needs a consistent connection environment over days or weeks.
+Standard Static ISP proxies provide a dedicated, fixed ISP exit IP for your entire lease term via `static.ipcrazy.com:6616`. Use them for routine storefront logins, ad landing QA, allowlisted API access and long-running automation that requires a stable IP at an accessible price.
 
-## At a glance
+## Specifications at a glance
 
-| | |
+| Parameter | Specification |
 | --- | --- |
-| Billing | Per IP, by region and term, with quantity tiers |
-| Terms | 7 or 30 days |
-| Delivery | Automatic after payment, per region |
-| Renewal | Manual, or automatic with a confirmed price limit |
+| **Gateway** | `static.ipcrazy.com:6616` (dedicated white-label static endpoint) |
+| **Coverage** | **50 global regions** |
+| **Protocols** | `HTTP(S)` and `SOCKS5` (`socks5h://`) |
+| **Terms** | **7 days** or **30 days** |
+| **Reference price** | **$2.25 / 7 days** · **$4.49 / 30 days** (base tier, volume discounts at 10–49 & 50–300 IPs) |
+| **Delivery** | Automatic after wallet payment; live stock verified per duration |
+| **Renewal** | Manual in-term renewal, or price-capped auto-renewal |
 
 ## Buying
 
-In the console, open **Buy products → Static ISP**:
+In the console, open **Buy products → Static IP → Standard Static ISP**:
 
-1. Choose one or more regions. Each region shows its current stock.
-2. Set the quantity per region and the term.
-3. Review the USD total and confirm. The order is paid from your wallet.
-
-Prices per IP depend on the region, term and quantity tier. Stock is checked again when you check out. If some IPs cannot be delivered, their amount returns to your wallet automatically.
+1. Select one or more regions (live stock is shown per selected duration).
+2. Choose quantity per region and term (**7** or **30 days**). Volume tiers (**1–9 / 10–49 / 50–300 IPs**) lower the per-IP unit price automatically.
+3. Confirm the USD total and pay from your wallet. Any IP that cannot be allocated due to sudden stock changes is refunded to your wallet automatically.
 
 ## After delivery
 
-Delivered IPs appear under **My products → Static ISP** with their region, expiry and status. Each IP has its own connection details and renewal settings. See [Static IPs](/guides/static-ips).
+Delivered IPs appear under **My products → Static IP → Standard Static ISP** with region, expiry date and renewal controls. Each IP has its own credentials and independent auto-renewal settings. See [Static IPs](/guides/static-ips).
 
 <Note>
-  A purchase covers the term you bought, not a permanent resource. Renew before expiry to keep the same IP.
+  Standard Static ISP supports **7 and 30-day terms only** (no 90-day term) and may use announced/broadcast blocks in select regions. If your workload requires local-origin GeoIP alignment across 79 regions or 90-day terms, choose [Native Static ISP](/products/static-native). For Tier-1 US consumer broadband carrier ASNs, choose [Carrier Native ISP](/products/carrier-native).
 </Note>

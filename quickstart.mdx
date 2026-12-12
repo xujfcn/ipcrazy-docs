@@ -1,43 +1,44 @@
 ---
 title: Quickstart
-description: From a new account to your first proxy request.
+description: From account registration to your first verified HTTP(S) or SOCKS5 proxy request.
 ---
 
 <Steps>
   <Step title="Create and verify your account">
-    Sign up at [ipcrazy.com](https://ipcrazy.com/dashboard) with your email address, then open the verification link we send you. Some actions, such as creating API keys, require a verified email.
+    Sign up at [ipcrazy.com](https://ipcrazy.com/dashboard) using email & password, **Google**, or **GitHub** OAuth. Verify your email address to unlock API key management and transactional security emails (top-ups, orders, and password changes).
   </Step>
-  <Step title="Top up your wallet">
-    Open **Wallet** in the console and choose an amount and a payment method. The methods currently offered are shown on the top-up form. Your balance is credited in USD once the payment gateway confirms the payment. See [Wallet and orders](/guides/wallet-and-orders).
+  <Step title="Top up your USD wallet">
+    Open **Wallet** in the console, pick an amount, and pay via **PayPal**, **USDT (TRC20)**, **Alipay**, or **WeChat Pay**. Your USD balance updates automatically once payment is confirmed. See [Wallet and orders](/guides/wallet-and-orders).
   </Step>
-  <Step title="Buy a product">
-    Open **Buy products** and pick a tab:
+  <Step title="Buy Dynamic or Static IP">
+    Open **Buy products** and choose your category:
 
-    - **Dynamic residential**: choose a traffic package.
-    - **Static ISP** or **Native static**: choose regions, a quantity per region and a term.
+    - **Dynamic IP**: select **Dynamic Residential (By GB)** (`2 / 10 / 50 / 100 GB`, 30-day validity) or contact support for **Unlimited Bandwidth** (`10–1,000 Mbps`).
+    - **Static IP**: choose **Standard Static ISP** (`50 regions`, 7/30d), **Native Static ISP** (`79 regions`, 7/30/90d), or **Carrier Native ISP** (`USA Tier-1 ASN`, 7/30/90d), then pick regions, quantity and term.
 
-    The order is paid from your wallet. Static IPs are purchased and delivered per region; any quantity that cannot be delivered is refunded to your wallet automatically.
+    Orders are paid from your USD wallet. Static IP inventory is verified live per duration; any undelivered quantity is automatically refunded to your wallet.
   </Step>
-  <Step title="Get connection details">
-    - **Dynamic residential**: open **My products → Dynamic residential**, choose a sub-account, region, IP mode (rotating or sticky) and protocol, then generate connection details. See [Dynamic connections](/guides/dynamic-connections).
-    - **Static IPs**: open **My products → Static ISP** or **My products → Native static** and select **Credentials** on the IP you want. See [Static IPs](/guides/static-ips).
+  <Step title="Copy white-label gateway credentials">
+    - **Dynamic IP**: open **My products → Dynamic IP**, choose your sub-account, target region, session mode (rotating or 1–120 min sticky) and protocol (`HTTP` or `SOCKS5`) to generate credentials for `gate.ipcrazy.com:2000`. See [Dynamic connections](/guides/dynamic-connections).
+    - **Static IP**: open **My products → Static IP** (Standard / Native / Carrier Native) and click **Credentials** to view your dedicated `static.ipcrazy.com:6616` endpoint credentials. See [Static IPs](/guides/static-ips).
   </Step>
-  <Step title="Send a test request">
-    Put the details in environment variables on the machine that runs your software, then send one request with a timeout:
+  <Step title="Send a test request & verify hygiene">
+    Store your credentials in environment variables and test your exit IP:
 
     ```bash
+    # Dynamic residential gateway (gate.ipcrazy.com:2000) or Static ISP (static.ipcrazy.com:6616)
     curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
       --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
       --max-time 30 --fail --silent --show-error \
-      "https://api.ipify.org"
+      "https://ipcrazy.com/api/v1/ip"
     ```
 
-    The response is the exit IP seen by the test service. More languages are in [Code examples](/guides/code-examples).
+    For SOCKS5, use `socks5h://` so DNS resolves remotely at the proxy. You can also test latency, exit region, DNSBL blacklists and WebRTC/DNS leaks in our free [IP Tools Suite](https://ipcrazy.com/tools). More languages are in [Code examples](/guides/code-examples).
   </Step>
 </Steps>
 
 <Warning>
-  Keep proxy passwords out of source code, screenshots, analytics and support messages. The console only shows connection details when you ask for them; they are not stored in your browser.
+  Keep proxy passwords out of source code, screenshots, analytics and support messages. The console fetches credentials on demand and does not persist them in browser storage.
 </Warning>
 
-The commands on this page use a POSIX shell such as Bash or zsh, not PowerShell.
+The shell examples above use a POSIX shell (Bash / zsh).

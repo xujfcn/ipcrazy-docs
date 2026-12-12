@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "ipcrazy Docs",
-  "description": "Dynamic residential, static residential and static native proxies: setup, connection details, billing and the ipcrazy API.",
+  "description": "Dynamic residential (Pay-by-GB & Unlimited Bandwidth) and Static ISP (Standard, Native & Carrier Native) proxies: setup, white-label gateways, billing and the ipcrazy API.",
   "colors": {
     "primary": "#2F6FF0",
     "light": "#6FA0FF",
@@ -34,7 +34,8 @@
         "language": "en",
         "navbar": {
           "links": [
-            { "label": "Pricing", "href": "https://ipcrazy.com/pricing" }
+            { "label": "Pricing", "href": "https://ipcrazy.com/pricing" },
+            { "label": "IP Tools", "href": "https://ipcrazy.com/tools" }
           ],
           "primary": {
             "type": "button",
@@ -49,9 +50,20 @@
               "items": [
                 { "label": "Website", "href": "https://ipcrazy.com" },
                 { "label": "Pricing", "href": "https://ipcrazy.com/pricing" },
+                { "label": "IP Tools", "href": "https://ipcrazy.com/tools" },
+                { "label": "Blog", "href": "https://ipcrazy.com/blog" }
+              ]
+            },
+            {
+              "header": "Legal",
+              "items": [
                 {
-                  "label": "Terms of Service",
+                  "label": "User Agreement",
                   "href": "https://ipcrazy.com/terms-of-service"
+                },
+                {
+                  "label": "Product Agreement",
+                  "href": "https://ipcrazy.com/product-agreement"
                 },
                 {
                   "label": "Privacy Policy",
@@ -67,11 +79,18 @@
             "pages": ["index", "quickstart"]
           },
           {
-            "group": "Products",
+            "group": "Dynamic IP",
             "pages": [
               "products/dynamic-residential",
+              "products/unlimited-residential"
+            ]
+          },
+          {
+            "group": "Static IP",
+            "pages": [
               "products/static-residential",
-              "products/static-native"
+              "products/static-native",
+              "products/carrier-native"
             ]
           },
           {
@@ -98,7 +117,8 @@
         "language": "cn",
         "navbar": {
           "links": [
-            { "label": "价格", "href": "https://ipcrazy.com/zh/pricing" }
+            { "label": "价格", "href": "https://ipcrazy.com/zh/pricing" },
+            { "label": "IP 工具", "href": "https://ipcrazy.com/zh/tools" }
           ],
           "primary": {
             "type": "button",
@@ -113,12 +133,23 @@
               "items": [
                 { "label": "官网", "href": "https://ipcrazy.com/zh" },
                 { "label": "价格", "href": "https://ipcrazy.com/zh/pricing" },
+                { "label": "IP 工具", "href": "https://ipcrazy.com/zh/tools" },
+                { "label": "博客", "href": "https://ipcrazy.com/zh/blog" }
+              ]
+            },
+            {
+              "header": "法律与协议",
+              "items": [
                 {
-                  "label": "服务条款",
+                  "label": "用户协议",
                   "href": "https://ipcrazy.com/zh/terms-of-service"
                 },
                 {
-                  "label": "隐私政策",
+                  "label": "产品协议",
+                  "href": "https://ipcrazy.com/zh/product-agreement"
+                },
+                {
+                  "label": "隐私协议",
                   "href": "https://ipcrazy.com/zh/privacy-policy"
                 }
               ]
@@ -131,11 +162,18 @@
             "pages": ["cn/index", "cn/quickstart"]
           },
           {
-            "group": "产品",
+            "group": "动态 IP",
             "pages": [
               "cn/products/dynamic-residential",
+              "cn/products/unlimited-residential"
+            ]
+          },
+          {
+            "group": "静态 IP",
+            "pages": [
               "cn/products/static-residential",
-              "cn/products/static-native"
+              "cn/products/static-native",
+              "cn/products/carrier-native"
             ]
           },
           {
@@ -149,11 +187,11 @@
           },
           {
             "group": "API 参考",
-            "openapi": "api-reference/openapi.json",
+            "openapi": "cn/api-reference/openapi.json",
             "pages": ["cn/api-reference/overview", "cn/api-reference/access"]
           },
           {
-            "group": "政策",
+            "group": "政策与合规",
             "pages": ["cn/policies/after-sales", "cn/policies/acceptable-use"]
           }
         ]

@@ -1,49 +1,62 @@
 ---
 title: 简介
-description: 动态住宅、静态住宅与静态原生代理，美元钱包支付，在同一个控制台管理。
+description: 动态 IP（按流量 / 不限流量）与静态 ISP（标准 / 原生 / 运营商原生）五档代理体系，美元钱包直付、白标网关直连。
 ---
 
-ipcrazy 面向跨境业务、公开数据团队与开发者提供三种代理产品。先为美元钱包充值，在控制台购买所需产品，再让你的程序直接连接代理入口。代理流量不经过 ipcrazy 的网站或控制台服务器。
+ipcrazy 面向跨境电商、海外社媒运营、公开数据团队与开发者提供 **2 大类、5 个梯度** 的专业代理产品。在控制台为美元钱包充值后即可按需购买，业务程序直接连接本站自有白标入口（动态网关 `gate.ipcrazy.com:2000`、静态专线 `static.ipcrazy.com:6616`），代理业务流量不经过 ipcrazy 官网或控制台服务器。
 
-<CardGroup cols={3}>
-  <Card title="动态住宅" icon="arrows-rotate" href="/cn/products/dynamic-residential">
-    按 GB 购买流量包，支持轮换或粘性会话，HTTP 与 SOCKS5。
+## 全线产品体系
+
+<CardGroup cols={2}>
+  <Card title="动态住宅 · 按流量" icon="arrows-rotate" href="/cn/products/dynamic-residential">
+    覆盖 229 国并支持州/城市定向，按请求轮换或 1–120 分钟粘性会话。$5.98 / 2 GB 起（30 天有效）。
   </Card>
-  <Card title="静态住宅" icon="house-signal" href="/cn/products/static-residential">
-    固定住宅（ISP）IP，按个购买，7 天或 30 天。
-  </Card>
-  <Card title="静态原生" icon="location-dot" href="/cn/products/static-native">
-    固定原生 IP，按个购买，7、30 或 90 天。
+  <Card title="动态住宅 · 不限流量" icon="gauge-high" href="/cn/products/unlimited-residential">
+    10–1,000 Mbps 独享带宽不计 GB 上限，美洲/亚洲/欧洲独立集群，专为 TB 级采集打造。
   </Card>
 </CardGroup>
 
-## 选择产品
+<CardGroup cols={3}>
+  <Card title="标准静态 ISP" icon="house-signal" href="/cn/products/static-residential">
+    50 个热门地区独享固定出口，支持 7 / 30 天租期与批量阶梯降价。$2.25 / 7 天起。
+  </Card>
+  <Card title="原生静态 ISP" icon="location-dot" href="/cn/products/static-native">
+    79 个本土原生地区，GeoIP 定位一致，支持 7 / 30 / 90 天。$4.00 / 7 天起。
+  </Card>
+  <Card title="运营商原生 ISP" icon="shield-check" href="/cn/products/carrier-native">
+    美国一级宽带运营商原生 ASN（如 Comcast），旗舰纯净度，支持 7 / 30 / 90 天。$4.50 / 7 天起。
+  </Card>
+</CardGroup>
 
-| 产品     | 适用任务                       | 计费方式                 |
-| -------- | ------------------------------ | ------------------------ |
-| 动态住宅 | 地区测试、独立的公开数据请求   | 流量包（GB，30 天有效）  |
-| 静态住宅 | 需要固定出口的长期任务         | 按 IP、地区与租期        |
-| 静态原生 | 对网络身份有特定要求的任务     | 按 IP、地区与租期        |
+## 5 档产品快速选型对照
 
-不确定选哪种？控制台的**选购顾问**会根据你的任务问几个问题并给出建议。
+| 产品大类 | 细分档位 | 覆盖地区与技术规格 | 计费与实时参考价 | 核心适用场景 |
+| --- | --- | --- | --- | --- |
+| **动态 IP** | [动态住宅 · 按流量](/cn/products/dynamic-residential) | 229 国（支持州/城市定位）、轮换或 1–120 分钟粘性 | 2GB `$5.98` / 10GB `$21.90` / 50GB `$89.50` / 100GB `$169.00`（30 天） | 电商比价、SERP 排名、广告核验、多地区公开数据抓取 |
+| **动态 IP** | [动态住宅 · 不限流量](/cn/products/unlimited-residential) | 195+ 国家（国家级定位）、10–1,000 Mbps 独享带宽 | 按独享带宽 × 1 / 3 / 30 / 90 / 180 天（零 GB 上限） | TB 级全站抓取、AI 训练语料、高频媒体拉取 |
+| **静态 IP** | [标准静态 ISP](/cn/products/static-residential) | 50 个地区，独享固定 ISP 出口 | `$2.25 / 7 天`、`$4.49 / 30 天`（支持 10/50 条批量阶梯价） | 常规独立站/后台登录、固定白名单 API、日常 QA |
+| **静态 IP** | [原生静态 ISP](/cn/products/static-native) | 79 个本土原生地区（含美国多城市），GeoIP 定位一致 | `$4.00–$10.00 / 7 天`、`$8.00–$20.00 / 30 天`、`$24.00–$60.00 / 90 天` | TikTok、Amazon、Meta、Shopify 多店铺与社媒矩阵 |
+| **静态 IP** | [运营商原生 ISP](/cn/products/carrier-native) | 美国一级宽带运营商原生 ASN（如 Comcast） | `$4.50 / 7 天`、`$9.00 / 30 天`、`$27.00 / 90 天` | 核心广告账户、支付风控后台与高客单价主店 |
+
+不确定怎么选？可在控制台使用 **选购顾问**，或先用免费 [IP 诊断工具中心](https://ipcrazy.com/zh/tools)（含 IP 归属地、16 项 DNSBL 黑名单、代理连通性测试与 WebRTC/DNS 泄漏检测）核查当前网络环境。
 
 ## 使用流程
 
 <Steps>
   <Step title="注册账户">
-    在 [ipcrazy.com](https://ipcrazy.com/zh/dashboard) 注册并验证邮箱。
+    前往 [ipcrazy.com](https://ipcrazy.com/zh/dashboard) 通过邮箱密码、Google 或 GitHub 一键注册登录。
   </Step>
-  <Step title="钱包充值">
-    所有价格、余额与订单均以美元计。
+  <Step title="美元钱包充值">
+    支持 PayPal、USDT（TRC20）、支付宝与微信支付（KyrenPay），所有余额与订单统一以美元计价。
   </Step>
-  <Step title="购买产品">
-    订单从钱包余额支付，付款后自动交付。
+  <Step title="选购动态或静态 IP">
+    在控制台选择「动态 IP」或「静态 IP」并进入对应档位下单，余额支付后自动交付，并同步发送安全交易邮件提醒。
   </Step>
-  <Step title="连接使用">
-    在控制台生成连接信息，填入你的程序。
+  <Step title="HTTP(S) / SOCKS5 直连验证">
+    复制白标网关连接信息（`gate.ipcrazy.com:2000` 或 `static.ipcrazy.com:6616`），请求 `https://ipcrazy.com/api/v1/ip` 验证出口 IP。
   </Step>
 </Steps>
 
 <Card title="快速开始" icon="rocket" href="/cn/quickstart" horizontal>
-  约 5 分钟完成第一次代理请求。
+  约 5 分钟完成账户开通、首次代理请求与出口校验。
 </Card>

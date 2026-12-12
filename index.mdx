@@ -1,49 +1,62 @@
 ---
 title: Introduction
-description: Dynamic residential, static residential and static native proxies, bought from a USD wallet and managed in one console.
+description: Dynamic IP (Pay-by-GB & Unlimited Bandwidth) and Static ISP (Standard, Native & Carrier Native) proxies, managed from one USD wallet and white-label gateway.
 ---
 
-ipcrazy sells three proxy products for cross-border businesses, public-data teams and developers. You top up a USD wallet, buy the product you need in the console, and connect your software directly to the proxy entry. Proxy traffic does not pass through ipcrazy's website or console servers.
+ipcrazy provides **two proxy categories across five specialized tiers** for cross-border commerce, public-data pipelines, ad verification and developers. You top up a USD wallet, purchase the tier you need in the console, and connect your software directly to our white-label gateways (`gate.ipcrazy.com:2000` for dynamic residential and `static.ipcrazy.com:6616` for static ISP). Proxy traffic never passes through ipcrazy's website or console servers.
+
+## Product families
+
+<CardGroup cols={2}>
+  <Card title="Dynamic Residential (By GB)" icon="arrows-rotate" href="/products/dynamic-residential">
+    229 countries with state & city targeting, rotating or 1–120 min sticky sessions. From $5.98 / 2 GB (30-day validity).
+  </Card>
+  <Card title="Unlimited Bandwidth Residential" icon="gauge-high" href="/products/unlimited-residential">
+    10–1,000 Mbps dedicated residential bandwidth with zero GB cap across Americas, Asia & Europe clusters.
+  </Card>
+</CardGroup>
 
 <CardGroup cols={3}>
-  <Card title="Dynamic residential" icon="arrows-rotate" href="/products/dynamic-residential">
-    Traffic packages in GB. Rotating or sticky sessions over HTTP or SOCKS5.
+  <Card title="Standard Static ISP" icon="house-signal" href="/products/static-residential">
+    50 regions, dedicated fixed ISP exits for 7 or 30 days. From $2.25 / 7 days.
   </Card>
-  <Card title="Static residential" icon="house-signal" href="/products/static-residential">
-    Fixed residential (ISP) IPs, bought per IP for 7 or 30 days.
+  <Card title="Native Static ISP" icon="location-dot" href="/products/static-native">
+    79 local-allocation native regions with aligned GeoIP for 7, 30 or 90 days. From $4.00 / 7 days.
   </Card>
-  <Card title="Static native" icon="location-dot" href="/products/static-native">
-    Fixed native IPs, bought per IP for 7, 30 or 90 days.
+  <Card title="Carrier Native ISP" icon="shield-check" href="/products/carrier-native">
+    Tier-1 US consumer broadband carrier ASNs (e.g. Comcast) for 7, 30 or 90 days. From $4.50 / 7 days.
   </Card>
 </CardGroup>
 
 ## Choose a product
 
-| Product             | Best suited to                                          | Billed by                    |
-| ------------------- | ------------------------------------------------------- | ---------------------------- |
-| Dynamic residential | Regional testing and independent public-data requests   | Traffic package (GB, 30 days) |
-| Static residential  | Long-running workflows that need a fixed exit           | IP, region and term          |
-| Static native       | Workflows with specific network identity requirements   | IP, region and term          |
+| Category | Tier | Coverage & specs | Billing & reference price | Best suited to |
+| --- | --- | --- | --- | --- |
+| **Dynamic IP** | [Dynamic Residential (By GB)](/products/dynamic-residential) | 229 countries (state & city), rotating or 1–120 min sticky | 2 GB `$5.98` / 10 GB `$21.90` / 50 GB `$89.50` / 100 GB `$169.00` (30d) | Price checks, SERP tracking, ad QA, multi-geo scraping |
+| **Dynamic IP** | [Unlimited Bandwidth](/products/unlimited-residential) | 195+ countries (country-level), 10–1,000 Mbps dedicated | Custom Mbps × 1 / 3 / 30 / 90 / 180 days (zero GB cap) | Multi-TB web crawling, AI corpora, media pipelines |
+| **Static IP** | [Standard Static ISP](/products/static-residential) | 50 regions, dedicated fixed ISP exit | From `$2.25 / 7d` or `$4.49 / 30d` (tiered volume pricing) | Routine storefront logins, allowlisted APIs, QA |
+| **Static IP** | [Native Static ISP](/products/static-native) | 79 native regions (incl. US cities), consistent GeoIP | `$4.00–$10.00 / 7d`, `$8.00–$20.00 / 30d`, `$24.00–$60.00 / 90d` | TikTok, Amazon, Meta, Shopify & multi-store ops |
+| **Static IP** | [Carrier Native ISP](/products/carrier-native) | USA Tier-1 consumer broadband carrier ASN | `$4.50 / 7d`, `$9.00 / 30d`, `$27.00 / 90d` | Core ad accounts, payment portals & strict risk-control ops |
 
-Not sure which one fits? The console's **Proxy advisor** asks a few questions about your task and suggests a product.
+Not sure which tier fits? Use the console's **Proxy advisor** or check your current setup with our free [IP Tools Suite](https://ipcrazy.com/tools) (IP Lookup, 16-DNSBL Blacklist Check, Proxy Checker, and WebRTC/DNS Leak Tests).
 
 ## How it works
 
 <Steps>
   <Step title="Create an account">
-    Sign up at [ipcrazy.com](https://ipcrazy.com/dashboard) and verify your email.
+    Sign up at [ipcrazy.com](https://ipcrazy.com/dashboard) using email & password, Google, or GitHub OAuth.
   </Step>
-  <Step title="Top up your wallet">
-    All prices, balances and orders are in US dollars.
+  <Step title="Top up your USD wallet">
+    Pay with PayPal, USDT (TRC20), Alipay, or WeChat Pay. All balances, quotes and orders are settled in US dollars.
   </Step>
-  <Step title="Buy a product">
-    Orders are paid from the wallet and delivered automatically.
+  <Step title="Buy Dynamic or Static IP">
+    Choose Dynamic IP or Static IP in the console. Orders deduct from your wallet and deliver automatically, with email notifications on top-ups and purchases.
   </Step>
-  <Step title="Connect">
-    Generate connection details in the console and use them in your software.
+  <Step title="Connect via HTTP(S) or SOCKS5">
+    Copy your white-label gateway credentials (`gate.ipcrazy.com:2000` or `static.ipcrazy.com:6616`) and verify connectivity with `https://ipcrazy.com/api/v1/ip`.
   </Step>
 </Steps>
 
 <Card title="Quickstart" icon="rocket" href="/quickstart" horizontal>
-  Make your first proxy request in about five minutes.
+  Make your first HTTP(S) or SOCKS5 proxy request in about five minutes.
 </Card>

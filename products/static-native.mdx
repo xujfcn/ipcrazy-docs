@@ -1,27 +1,38 @@
 ---
-title: Static native
-description: Fixed native IPs for workflows with specific network identity needs.
+title: Native Static ISP
+description: Local-allocation native static ISP exits across 79 regions with consistent GeoIP for 7, 30 or 90 days.
 ---
 
-Static native proxies provide fixed native IPs, selected by region and term, for authorized tasks that need a specific network identity.
+Native Static ISP proxies use locally registered ISP address blocks across **79 global regions**—including major US cities (Los Angeles, New York, San Francisco), Europe (London, Frankfurt, Dublin), and Asia-Pacific (Tokyo, Singapore, Dhaka)—so WHOIS ownership and major GeoIP databases remain aligned without cross-country broadcast drift.
 
-## At a glance
+## Specifications at a glance
 
-| | |
+| Parameter | Specification |
 | --- | --- |
-| Billing | Per IP, by region and term, with quantity tiers |
-| Terms | 7, 30 or 90 days |
-| Delivery | Automatic after payment, per region |
-| Renewal | Manual, or automatic with a confirmed price limit |
+| **Gateway** | `static.ipcrazy.com:6616` (dedicated white-label static endpoint) |
+| **Coverage** | **79 local-allocation native regions** (including US cities) |
+| **Protocols** | `HTTP(S)` and `SOCKS5` (`socks5h://`) |
+| **Terms** | **7 days**, **30 days**, or **90 days** |
+| **Reference price** | **$4.00–$10.00 / 7d** · **$8.00–$20.00 / 30d** · **$24.00–$60.00 / 90d** (varies by region) |
+| **Delivery** | Automatic after wallet payment; live stock verified per duration |
+| **Renewal** | Manual in-term renewal (7 / 30 / 90d) or price-capped auto-renewal |
 
-## Buying
+## Best-fit workloads
 
-In the console, open **Buy products → Native static**, then choose regions, a quantity per region and a term. The order is paid from your wallet in USD. IPs that cannot be delivered are refunded to your wallet automatically.
+- Cross-border e-commerce storefronts (Amazon, TikTok Shop, Shopify, Shopee)
+- Social media profile management (TikTok, Instagram, X, Meta) in antidetect browsers (AdsPower, BitBrowser, MoreLogin)
+- Localized ad verification and geo-sensitive web testing
 
-Static native has its own region list and prices, separate from static residential. A renewal order can only contain IPs of one product type.
+## Buying & renewal
+
+In the console, open **Buy products → Static IP → Native Static ISP**, choose your target regions, quantity and term (`7`, `30`, or `90 days`), and confirm payment from your USD wallet. Undelivered IPs are automatically refunded to your wallet.
+
+- Native Static ISP maintains its own independent region inventory and pricing separate from Standard Static ISP and Carrier Native ISP.
+- Only **active, unexpired IPs** can be renewed; renewing early extends from the existing expiry date so zero days are lost.
+- A single renewal order contains IPs of one product type only.
 
 ## Assessing fit
 
-Evaluate the route by its actual specification and by testing against your own authorized target. ipcrazy does not promise third-party anonymity ratings or IP-check scores; those results are for reference only and do not decide whether a target site will accept a connection.
+Before launching high-value profiles, verify your exit IP's geolocation, ASN, DNSBL status and WebRTC/DNS hygiene using our free [IP Tools Suite](https://ipcrazy.com/tools) ([IP Lookup](https://ipcrazy.com/tools/ip-lookup), [IP Blacklist Check](https://ipcrazy.com/tools/ip-blacklist-check), and [IP Leak Test](https://ipcrazy.com/tools/ipleak)). Third-party anonymity ratings vary across vendors and are for reference only; evaluate fit against your actual authorized target.
 
-After delivery, manage the IPs under **My products → Native static**. See [Static IPs](/guides/static-ips).
+Manage delivered nodes under **My products → Static IP → Native Static ISP**. See [Static IPs](/guides/static-ips).

@@ -1,0 +1,163 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ipcrazy API",
+    "version": "1.0.0",
+    "description": "使用 ipcrazy API 密钥认证的客户 API。API 密钥与代理凭证相互独立，不会授予代理访问权限。"
+  },
+  "servers": [
+    {
+      "url": "https://ipcrazy.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerKey": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "形如 `ipc_live_…` 的 ipcrazy API 密钥，在控制台 → API Keys 中创建。不要在这里发送代理密码。"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "trace_id"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "retryable"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "稳定的机器可读错误码，例如 `UNAUTHORIZED`。",
+                "example": "UNAUTHORIZED"
+              },
+              "message": {
+                "type": "string",
+                "description": "供人阅读的说明，不要解析它。",
+                "example": "Valid API key required"
+              },
+              "retryable": {
+                "type": "boolean",
+                "description": "稍后重复同一请求是否可能成功。"
+              }
+            }
+          },
+          "trace_id": {
+            "type": "string",
+            "description": "请求标识。联系客服时请提供。"
+          }
+        }
+      },
+      "Access": {
+        "type": "object",
+        "required": [
+          "data",
+          "trace_id"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "customer_id",
+              "credential_id",
+              "capabilities",
+              "proxy_enabled"
+            ],
+            "properties": {
+              "customer_id": {
+                "type": "string",
+                "description": "密钥所属账户的标识。"
+              },
+              "credential_id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "本次使用的 API 密钥的标识。"
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "access:read"
+                  ]
+                },
+                "description": "密钥可执行的操作。目前只有 `access:read`。"
+              },
+              "proxy_enabled": {
+                "type": "boolean",
+                "const": false,
+                "description": "始终为 `false`：API 密钥不是代理凭证。"
+              }
+            }
+          },
+          "trace_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/access": {
+      "get": {
+        "operationId": "verifyApiAccess",
+        "summary": "验证 API 密钥",
+        "description": "检查 API 密钥是否有效，并返回它所属的账户和密钥。不会授予或显示代理访问信息。",
+        "responses": {
+          "200": {
+            "description": "密钥有效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Access"
+                },
+                "example": {
+                  "data": {
+                    "customer_id": "example-customer-id",
+                    "credential_id": "00000000-0000-4000-8000-000000000000",
+                    "capabilities": [
+                      "access:read"
+                    ],
+                    "proxy_enabled": false
+                  },
+                  "trace_id": "9f2c7a8e-0000-4000-8000-000000000000"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、格式错误或已撤销，或者所属账户已停用或尚未验证。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHORIZED",
+                    "message": "Valid API key required",
+                    "retryable": false
+                  },
+                  "trace_id": "9f2c7a8e-0000-4000-8000-000000000000"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
