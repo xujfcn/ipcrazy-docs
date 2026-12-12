@@ -1,0 +1,62 @@
+---
+title: はじめに
+description: 動的IP（GB従量課金・無制限帯域）と静的ISP（スタンダード・ネイティブ・キャリアネイティブ）プロキシを、単一のUSDウォレットとホワイトラベルゲートウェイで一元管理。
+---
+
+ipcrazyは、越境EC、公開データパイプライン、広告検証、および開発者向けに、**2つのプロキシカテゴリ・全5種類の専用ティア**を提供しています。USDウォレットにチャージし、コンソールから必要なプランを購入するだけで、ホワイトラベルゲートウェイ（動的レジデンシャル：`gate.ipcrazy.com:2000`、静的ISP：`static.ipcrazy.com:6616`）へソフトウェアから直接接続できます。プロキシトラフィックがipcrazyのウェブサイトやコンソールサーバーを経由することはありません。
+
+## 製品ラインナップ
+
+<CardGroup cols={2}>
+  <Card title="動的レジデンシャル（GB課金）" icon="arrows-rotate" href="/ja/products/dynamic-residential">
+    229の国・地域に対応し、州・都市レベルのターゲティングとローテーションまたは1〜120分のスティッキーセッションを利用可能。2 GB / \$5.98〜（有効期間30日間）。
+  </Card>
+  <Card title="無制限帯域レジデンシャル" icon="gauge-high" href="/ja/products/unlimited-residential">
+    米州・アジア・欧州クラスターで、GB上限なしの10〜1,000 Mbps専用レジデンシャル帯域を提供。
+  </Card>
+</CardGroup>
+
+<CardGroup cols={3}>
+  <Card title="スタンダード静的ISP" icon="house-signal" href="/ja/products/static-residential">
+    50地域に対応した固定ISP専用出口（7日間・30日間プラン）。7日間 / \$2.25〜。
+  </Card>
+  <Card title="ネイティブ静的ISP" icon="location-dot" href="/ja/products/static-native">
+    GeoIP整合性の高いローカル割り当てネイティブIPを79地域で提供（7・30・90日間）。7日間 / \$4.00〜。
+  </Card>
+  <Card title="キャリアネイティブISP" icon="shield-check" href="/ja/products/carrier-native">
+    米国のTier-1一般家庭向けブロードバンドキャリアASN（Comcastなど）を採用（7・30・90日間）。7日間 / \$4.50〜。
+  </Card>
+</CardGroup>
+
+## 製品の選び方
+
+| カテゴリ | ティア | 対応エリア・仕様 | 課金体系・参考価格 | 最適な用途 |
+| --- | --- | --- | --- | --- |
+| **動的IP** | [動的レジデンシャル（GB課金）](/ja/products/dynamic-residential) | 229の国・地域（州・都市指定可）、ローテーションまたは1〜120分スティッキー | 2 GB `$5.98` / 10 GB `$21.90` / 50 GB `$89.50` / 100 GB `$169.00`（30日間） | 価格調査、SERP追跡、広告QA、多地域スクレイピング |
+| **動的IP** | [無制限帯域レジデンシャル](/ja/products/unlimited-residential) | 195以上の国・地域（国レベル指定）、10〜1,000 Mbps専用帯域 | カスタムMbps × 1 / 3 / 30 / 90 / 180日間（GB上限なし） | マルチTB規模のクローリング、AIコーパス収集、メディアパイプライン |
+| **静的IP** | [スタンダード静的ISP](/ja/products/static-residential) | 50地域、固定ISP専用出口 | `$2.25 / 7日間`〜 または `$4.49 / 30日間`〜（ボリューム割引あり） | 日常的なストアログイン、許可リスト登録済みAPI、QA検証 |
+| **静的IP** | [ネイティブ静的ISP](/ja/products/static-native) | 79のネイティブ地域（米国主要都市を含む）、高いGeoIP整合性 | `$4.00–$10.00 / 7日間`、`$8.00–$20.00 / 30日間`、`$24.00–$60.00 / 90日間` | TikTok、Amazon、Meta、Shopify、複数ストア運用 |
+| **静的IP** | [キャリアネイティブISP](/ja/products/carrier-native) | 米国 Tier-1 一般向けブロードバンドキャリアASN | `$4.50 / 7日間`、`$9.00 / 30日間`、`$27.00 / 90日間` | 重要広告アカウント、決済ポータル、厳格な不正検知下の運用 |
+
+どのティアが適しているか迷った場合は、コンソール内の**プロキシアドバイザー**をご活用ください。また、無料の[IPツールスイート](https://ipcrazy.com/ja/tools)（IPルックアップ、16種類のDNSBLブラックリストチェック、プロキシチェッカー、WebRTC/DNSリークテスト）で現在の環境を診断することもできます。
+
+## ご利用の流れ
+
+<Steps>
+  <Step title="アカウントを作成">
+    [ipcrazy.com](https://ipcrazy.com/ja/dashboard) にて、メールアドレスとパスワード、Google、またはGitHub OAuthで新規登録します。
+  </Step>
+  <Step title="USDウォレットにチャージ">
+    PayPal、USDT (TRC20)、Alipay、またはWeChat Payでチャージできます。残高・見積り・注文はすべて米ドル（USD）建てで決済されます。
+  </Step>
+  <Step title="動的IPまたは静的IPを購入">
+    コンソールから動的IPまたは静的IPを選択します。注文金額はウォレットから引き落とされ、即時自動でプロビジョニングされます。チャージや購入完了時には確認メールが届きます。
+  </Step>
+  <Step title="HTTP(S)またはSOCKS5で接続">
+    ホワイトラベルゲートウェイの認証情報（`gate.ipcrazy.com:2000` または `static.ipcrazy.com:6616`）をコピーし、`https://ipcrazy.com/api/v1/ip` へアクセスして疎通を確認します。
+  </Step>
+</Steps>
+
+<Card title="クイックスタート" icon="rocket" href="/ja/quickstart" horizontal>
+  約5分で最初のHTTP(S)またはSOCKS5プロキシリクエストを送信できます。
+</Card>

@@ -1,0 +1,10 @@
+---
+title: Vérifier une clé API
+openapi: api-reference/openapi.json GET /api/v1/access
+---
+
+Utilisez ce point de terminaison pour vérifier que votre application est configurée avec une clé valide, par exemple au démarrage ou lors d'un contrôle d'intégrité (health check). Il renvoie le compte et la clé ayant servi à authentifier la requête.
+
+`proxy_enabled` vaut toujours `false` : les clés API ne donnent jamais accès aux proxys. Récupérez vos paramètres de connexion proxy dans la console.
+
+Une réponse `401` signifie que la clé est manquante, mal formée ou révoquée, ou que son compte est suspendu ou pas encore vérifié. Ne réessayez pas un `401` avec la même clé.

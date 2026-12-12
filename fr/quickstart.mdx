@@ -1,0 +1,44 @@
+---
+title: Démarrage rapide
+description: De la création de compte à votre première requête proxy HTTP(S) ou SOCKS5 vérifiée.
+---
+
+<Steps>
+  <Step title="Créer et vérifier votre compte">
+    Inscrivez-vous sur [ipcrazy.com](https://ipcrazy.com/fr/dashboard) par e-mail et mot de passe, ou via OAuth **Google** ou **GitHub**. Vérifiez votre adresse e-mail pour débloquer la gestion des clés API et les e-mails de sécurité transactionnels (rechargements, commandes et modifications de mot de passe).
+  </Step>
+  <Step title="Recharger votre portefeuille USD">
+    Ouvrez **Portefeuille** dans la console, choisissez un montant et payez via **PayPal**, **USDT (TRC20)**, **Alipay** ou **WeChat Pay**. Votre solde USD est mis à jour automatiquement dès confirmation du paiement. Voir [Portefeuille et commandes](/fr/guides/wallet-and-orders).
+  </Step>
+  <Step title="Acheter une IP dynamique ou statique">
+    Ouvrez **Acheter des produits** et sélectionnez votre catégorie :
+
+    - **IP dynamique** : choisissez **Résidentiel dynamique (au Go)** (`2 / 10 / 50 / 100 Go`, validité de 30 jours) ou contactez le support pour **Bande passante illimitée** (`10–1 000 Mbps`).
+    - **IP statique** : choisissez **ISP statique standard** (`50 régions`, 7/30 j), **ISP statique natif** (`79 régions`, 7/30/90 j) ou **ISP natif opérateur** (`ASN US Tier-1`, 7/30/90 j), puis sélectionnez les régions, la quantité et la durée.
+
+    Les commandes sont réglées depuis votre portefeuille USD. Le stock d'IP statiques est vérifié en direct selon la durée ; toute quantité non livrée est automatiquement remboursée sur votre portefeuille.
+  </Step>
+  <Step title="Copier les identifiants de passerelle en marque blanche">
+    - **IP dynamique** : ouvrez **Mes produits → IP dynamique**, sélectionnez votre sous-compte, la région cible, le mode de session (rotation ou session persistante de 1 à 120 min) et le protocole (`HTTP` ou `SOCKS5`) pour générer les identifiants de `gate.ipcrazy.com:2000`. Voir [Connexions dynamiques](/fr/guides/dynamic-connections).
+    - **IP statique** : ouvrez **Mes produits → IP statique** (Standard / Natif / Natif opérateur) et cliquez sur **Identifiants** pour afficher les accès dédiés à `static.ipcrazy.com:6616`. Voir [IP statiques](/fr/guides/static-ips).
+  </Step>
+  <Step title="Envoyer une requête de test et vérifier la propreté de l'IP">
+    Enregistrez vos identifiants dans des variables d'environnement et testez votre IP de sortie :
+
+    ```bash
+    # Dynamic residential gateway (gate.ipcrazy.com:2000) or Static ISP (static.ipcrazy.com:6616)
+    curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
+      --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+      --max-time 30 --fail --silent --show-error \
+      "https://ipcrazy.com/api/v1/ip"
+    ```
+
+    Pour SOCKS5, utilisez `socks5h://` afin que la résolution DNS s'effectue à distance côté proxy. Vous pouvez également tester la latence, la région de sortie, les listes noires DNSBL et les fuites WebRTC/DNS dans notre [Suite d'outils IP](https://ipcrazy.com/fr/tools) gratuite. D'autres langages sont disponibles dans [Exemples de code](/fr/guides/code-examples).
+  </Step>
+</Steps>
+
+<Warning>
+  Ne placez jamais vos mots de passe proxy dans le code source, les captures d'écran, les outils d'analyse ou les messages au support. La console récupère les identifiants à la demande et ne les conserve pas dans le stockage du navigateur.
+</Warning>
+
+Les exemples de commandes ci-dessus utilisent un shell POSIX (Bash / zsh).

@@ -1,0 +1,47 @@
+---
+title: Dynamische Residential-Proxys (nach GB)
+description: Stadtgenaue rotierende oder 1–120 Min. stabile Sticky-Residential-Exits in 229 Ländern, exakt nach GB abgerechnet.
+---
+
+Dynamische Residential-Proxys (nach GB) leiten jede Anfrage über einen globalen Pool aus privaten Breitbandanschlüssen in **229 Ländern und Regionen**. Nutzen Sie die Rotation pro Anfrage für parallele Erfassung öffentlicher Daten oder aktivieren Sie eine **Sticky-Sitzung von 1 bis 120 Minuten** für mehrstufige Shop-Abläufe – alles über das einheitliche White-Label-Gateway `gate.ipcrazy.com:2000`.
+
+## Spezifikationen im Überblick
+
+| Parameter | Spezifikation |
+| --- | --- |
+| **Gateway** | `gate.ipcrazy.com:2000` (direkter White-Label-Einstiegspunkt) |
+| **Abdeckung** | **229 Länder & Regionen** mit Länder-, Bundesland-/Provinz- und Stadt-Targeting |
+| **Protokolle** | `HTTP(S)` und `SOCKS5` (`socks5h://` für Remote-DNS empfohlen) |
+| **Sitzungsmodus** | Rotation pro Anfrage oder Sticky-Sitzungen von **1 bis 120 Minuten** |
+| **Abrechnungseinheit** | Prepaid-GB-Traffic-Pakete, jeweils **30 Tage** gültig |
+| **Nutzungsberichte** | Tägliche Nutzung pro Unterkonto (UTC+8), als CSV exportierbar |
+
+## Aktuelle Traffic-Pakete
+
+| Paket | Traffic | Gültigkeit | Referenzpreis (USD) | Effektiver Preis |
+| --- | --- | --- | --- | --- |
+| `DYNAMIC_2GB_30D_V1` | 2 GB | 30 Tage | **\$5.98** | \$2.99 / GB |
+| `DYNAMIC_10GB_30D_V1` | 10 GB | 30 Tage | **\$21.90** | \$2.19 / GB |
+| `DYNAMIC_50GB_30D_V1` | 50 GB | 30 Tage | **\$89.50** | \$1.79 / GB |
+| `DYNAMIC_100GB_30D_V1` | 100 GB | 30 Tage | **\$169.00** | \$1.69 / GB |
+
+Die tagesaktuellen Preise werden stets in der Konsole unter **Produkte kaufen → Dynamische IP** sowie auf der [Preisseite](https://ipcrazy.com/de/pricing) bestätigt.
+
+## So funktionieren Traffic-Kontingente
+
+- Beim Kauf eines Pakets wird das GB-Volumen Ihrem dynamischen Unterkonto gutgeschrieben. Mit Ihrem ersten Kauf wird das Unterkonto automatisch eingerichtet.
+- Wenn Sie mehrere aktive Pakete besitzen, wird der Verbrauch stets von dem Paket abgezogen, das **zuerst abläuft**.
+- Nur aktive, nicht abgelaufene Pakete zählen zum verfügbaren Traffic; ungenutzter Traffic verfällt nach Ablauf der 30-tägigen Gültigkeit und wird nicht übertragen.
+- Ein Unterkonto pausiert automatisch, sobald das verbleibende Datenvolumen auf null sinkt oder abläuft, und wird sofort wieder aktiv, sobald neuer Traffic hinzugebucht wird.
+- Die Verbrauchsmessung umfasst Verbindungsaufbau, TLS-Handshakes, Nutzdatenübertragung und Wiederholungsversuche und wird aus verifizierter Netzwerkanbieter-Telemetrie synchronisiert.
+
+<Note>
+  Sticky-Sitzungen versuchen, während des gewählten Zeitfensters (1–120 Minuten) denselben Exit beizubehalten, garantieren jedoch keine dauerhaft feste IP. Für langfristige Kontoidentitäten wählen Sie [Standard Static ISP](/de/products/static-residential), [Native Static ISP](/de/products/static-native) oder [Carrier Native ISP](/de/products/carrier-native). Für Workloads im Multi-Terabyte-Bereich (> 1 TB/Monat) siehe [Unbegrenzte Bandbreite (Residential)](/de/products/unlimited-residential).
+</Note>
+
+## Einschränkungen
+
+- Das Erstellen zusätzlicher Unterkonten oder das Übertragen von Traffic zwischen Unterkonten ist nicht im Self-Service möglich.
+- Proxy-Datenverkehr fließt direkt von Ihrem Client zu `gate.ipcrazy.com:2000`; ipcrazy fängt keinen Datenverkehr ab und speichert keine Protokolle einzelner Anfragen – es werden lediglich täglich aggregierte Nutzungswerte erfasst.
+
+Weiter: [Dynamische Verbindungsdaten generieren](/de/guides/dynamic-connections).

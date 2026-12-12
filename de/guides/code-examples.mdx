@@ -1,0 +1,186 @@
+---
+title: Codebeispiele
+description: Senden Sie Anfragen über einen ipcrazy-Proxy mit cURL, Python, Node.js, Go und Java.
+---
+
+Die Konsole generiert diese Beispiele direkt mit Ihren echten Verbindungsdaten. Die folgenden Versionen lesen die Zugangsdaten stattdessen aus Umgebungsvariablen, sodass kein Passwort im Quellcode steht:
+
+```bash
+# Dynamic Residential: gate.ipcrazy.com:2000
+# Static ISP (Standard / Native / Carrier Native): static.ipcrazy.com:6616
+export PROXY_HOST="gate.ipcrazy.com"
+export PROXY_PORT="2000"
+export PROXY_USERNAME="username-from-console"
+export PROXY_PASSWORD="password-from-console"
+```
+
+Jedes Beispiel ruft `https://ipcrazy.com/api/v1/ip` auf, was die verwendete Exit-IP zurückgibt, und setzt ein Zeitlimit von 30 Sekunden. Führen Sie es einmal aus und vergleichen Sie die angezeigte IP mit der erwarteten Ressource oder Region. Bei rotierenden dynamischen Sitzungen können nachfolgende Anfragen einen anderen Exit verwenden.
+
+## HTTP-Proxy
+
+Funktioniert mit dynamischen Residential-Proxys (HTTP-Port) sowie mit statischen IPs, deren Protokoll HTTP ist. HTTPS-Ziele werden über den HTTP-Proxy getunnelt.
+
+<CodeGroup>
+
+```bash cURL
+curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
+  --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+  --max-time 30 --fail --silent --show-error \
+  "https://ipcrazy.com/api/v1/ip"
+```
+
+```python Python
+# pip install requests
+import os
+from urllib.parse import quote
+
+import requests
+
+user = quote(os.environ["PROXY_USERNAME"], safe="")
+password = quote(os.environ["PROXY_PASSWORD"], safe="")
+proxy = f"http://{user}:{password}@{os.environ['PROXY_HOST']}:{os.environ['PROXY_PORT']}"
+
+r = requests.get("https://ipcrazy.com/api/v1/ip", proxies={"http": proxy, "https": proxy}, timeout=30)
+r.raise_for_status()
+print(r.text)
+```
+
+```javascript Node.js
+// npm install https-proxy-agent   (ES module: save as test.mjs)
+import https from 'node:https';
+import { HttpsProxyAgent } from 'https-proxy-agent';
+
+const proxy = new URL(`http://${process.env.PROXY_HOST}:${process.env.PROXY_PORT}`);
+proxy.username = process.env.PROXY_USERNAME;
+proxy.password = process.env.PROXY_PASSWORD;
+
+const agent = new HttpsProxyAgent(proxy);
+https
+  .get('https://ipcrazy.com/api/v1/ip', { agent, timeout: 30000 }, (res) => res.pipe(process.stdout))
+  .on('timeout', function () { this.destroy(new Error('timeout')); });
+```
+
+```go Go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"time"
+)
+
+func main() {
+	proxy := &url.URL{
+		Scheme: "http",
+		User:   url.UserPassword(os.Getenv("PROXY_USERNAME"), os.Getenv("PROXY_PASSWORD")),
+		Host:   os.Getenv("PROXY_HOST") + ":" + os.Getenv("PROXY_PORT"),
+	}
+	client := &http.Client{
+		Timeout:   30 * time.Second,
+		Transport: &http.Transport{Proxy: http.ProxyURL(proxy)},
+	}
+	resp, err := client.Get("https://ipcrazy.com/api/v1/ip")
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+	body, _ := io.ReadAll(resp.Body)
+	fmt.Println(string(body))
+}
+```
+
+```java Java
+import java.io.InputStream;
+import java.net.*;
+
+public class ProxyTest {
+  public static void main(String[] args) throws Exception {
+    // Allows Basic proxy authentication for HTTPS tunnels.
+    System.setProperty("jdk.http.auth.tunneling.disabledSchemes", "");
+    String user = System.getenv("PROXY_USERNAME");
+    String pass = System.getenv("PROXY_PASSWORD");
+    Authenticator.setDefault(new Authenticator() {
+      protected PasswordAuthentication getPasswordAuthentication() {
+        return new PasswordAuthentication(user, pass.toCharArray());
+      }
+    });
+    Proxy proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(
+        System.getenv("PROXY_HOST"), Integer.parseInt(System.getenv("PROXY_PORT"))));
+    HttpURLConnection conn = (HttpURLConnection) URI.create("https://ipcrazy.com/api/v1/ip")
+        .toURL().openConnection(proxy);
+    conn.setConnectTimeout(30000);
+    conn.setReadTimeout(30000);
+    try (InputStream in = conn.getInputStream()) {
+      System.out.println(new String(in.readAllBytes()));
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## SOCKS5-Proxy
+
+Verwenden Sie bei dynamischen Residential-Proxys den **SOCKS5-Port** aus der Konsole. `socks5h://` löst Ziel-Hostnamen remote am Proxy auf.
+
+<CodeGroup>
+
+```bash cURL
+curl --proxy "socks5h://${PROXY_HOST}:${PROXY_PORT}" \
+  --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+  --max-time 30 --fail --silent --show-error \
+  "https://ipcrazy.com/api/v1/ip"
+```
+
+```python Python
+# pip install "requests[socks]"
+import os
+from urllib.parse import quote
+
+import requests
+
+user = quote(os.environ["PROXY_USERNAME"], safe="")
+password = quote(os.environ["PROXY_PASSWORD"], safe="")
+proxy = f"socks5h://{user}:{password}@{os.environ['PROXY_HOST']}:{os.environ['PROXY_PORT']}"
+
+r = requests.get("https://ipcrazy.com/api/v1/ip", proxies={"http": proxy, "https": proxy}, timeout=30)
+r.raise_for_status()
+print(r.text)
+```
+
+```javascript Node.js
+// npm install socks-proxy-agent   (ES module: save as test.mjs)
+import https from 'node:https';
+import { SocksProxyAgent } from 'socks-proxy-agent';
+
+const proxy = new URL(`socks5h://${process.env.PROXY_HOST}:${process.env.PROXY_PORT}`);
+proxy.username = process.env.PROXY_USERNAME;
+proxy.password = process.env.PROXY_PASSWORD;
+
+const agent = new SocksProxyAgent(proxy);
+https
+  .get('https://ipcrazy.com/api/v1/ip', { agent, timeout: 30000 }, (res) => res.pipe(process.stdout))
+  .on('timeout', function () { this.destroy(new Error('timeout')); });
+```
+
+```go Go
+// Go's SOCKS5 dialer already sends hostnames to the proxy, so the
+// scheme is socks5 rather than socks5h.
+proxy := &url.URL{
+	Scheme: "socks5",
+	User:   url.UserPassword(os.Getenv("PROXY_USERNAME"), os.Getenv("PROXY_PASSWORD")),
+	Host:   os.Getenv("PROXY_HOST") + ":" + os.Getenv("PROXY_PORT"),
+}
+// The rest is the same as the HTTP example.
+```
+
+</CodeGroup>
+
+## Vor dem Hochskalieren
+
+- Setzen Sie für jede Anfrage ein Zeitlimit und behandeln Sie HTTP-Statuscodes in Ihrer Anwendung.
+- Begrenzen Sie die Parallelität und implementieren Sie Wiederholungsversuche mit Backoff für vorübergehende Fehler.
+- Speichern Sie Zugangsdaten in einem Secret-Manager oder in der Serverumgebung – niemals in einem Repository.

@@ -1,0 +1,186 @@
+---
+title: コード例
+description: cURL、Python、Node.js、Go、Javaからipcrazyプロキシ経由でリクエストを送信する実装例。
+---
+
+コンソールでは実際の接続情報が埋め込まれたコード例が自動生成されます。以下のサンプルではソースコード内にパスワードを直書きしないよう、環境変数から認証情報を読み込む形式を採用しています。
+
+```bash
+# Dynamic Residential: gate.ipcrazy.com:2000
+# Static ISP (Standard / Native / Carrier Native): static.ipcrazy.com:6616
+export PROXY_HOST="gate.ipcrazy.com"
+export PROXY_PORT="2000"
+export PROXY_USERNAME="username-from-console"
+export PROXY_PASSWORD="password-from-console"
+```
+
+各サンプルは出口IPを返す `https://ipcrazy.com/api/v1/ip` にリクエストを送信し、タイムアウトを30秒に設定しています。まず1回実行し、返却されたIPが想定するリソースや地域と一致するか確認してください。動的ローテーションセッションの場合、以降のリクエストでは別の出口IPが使用されることがあります。
+
+## HTTPプロキシ
+
+動的レジデンシャル（HTTPポート）およびHTTPプロトコルの静的IPで利用できます。HTTPSの宛先もHTTPプロキシ経由でトンネリングされます。
+
+<CodeGroup>
+
+```bash cURL
+curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
+  --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+  --max-time 30 --fail --silent --show-error \
+  "https://ipcrazy.com/api/v1/ip"
+```
+
+```python Python
+# pip install requests
+import os
+from urllib.parse import quote
+
+import requests
+
+user = quote(os.environ["PROXY_USERNAME"], safe="")
+password = quote(os.environ["PROXY_PASSWORD"], safe="")
+proxy = f"http://{user}:{password}@{os.environ['PROXY_HOST']}:{os.environ['PROXY_PORT']}"
+
+r = requests.get("https://ipcrazy.com/api/v1/ip", proxies={"http": proxy, "https": proxy}, timeout=30)
+r.raise_for_status()
+print(r.text)
+```
+
+```javascript Node.js
+// npm install https-proxy-agent   (ES module: save as test.mjs)
+import https from 'node:https';
+import { HttpsProxyAgent } from 'https-proxy-agent';
+
+const proxy = new URL(`http://${process.env.PROXY_HOST}:${process.env.PROXY_PORT}`);
+proxy.username = process.env.PROXY_USERNAME;
+proxy.password = process.env.PROXY_PASSWORD;
+
+const agent = new HttpsProxyAgent(proxy);
+https
+  .get('https://ipcrazy.com/api/v1/ip', { agent, timeout: 30000 }, (res) => res.pipe(process.stdout))
+  .on('timeout', function () { this.destroy(new Error('timeout')); });
+```
+
+```go Go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"time"
+)
+
+func main() {
+	proxy := &url.URL{
+		Scheme: "http",
+		User:   url.UserPassword(os.Getenv("PROXY_USERNAME"), os.Getenv("PROXY_PASSWORD")),
+		Host:   os.Getenv("PROXY_HOST") + ":" + os.Getenv("PROXY_PORT"),
+	}
+	client := &http.Client{
+		Timeout:   30 * time.Second,
+		Transport: &http.Transport{Proxy: http.ProxyURL(proxy)},
+	}
+	resp, err := client.Get("https://ipcrazy.com/api/v1/ip")
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+	body, _ := io.ReadAll(resp.Body)
+	fmt.Println(string(body))
+}
+```
+
+```java Java
+import java.io.InputStream;
+import java.net.*;
+
+public class ProxyTest {
+  public static void main(String[] args) throws Exception {
+    // Allows Basic proxy authentication for HTTPS tunnels.
+    System.setProperty("jdk.http.auth.tunneling.disabledSchemes", "");
+    String user = System.getenv("PROXY_USERNAME");
+    String pass = System.getenv("PROXY_PASSWORD");
+    Authenticator.setDefault(new Authenticator() {
+      protected PasswordAuthentication getPasswordAuthentication() {
+        return new PasswordAuthentication(user, pass.toCharArray());
+      }
+    });
+    Proxy proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(
+        System.getenv("PROXY_HOST"), Integer.parseInt(System.getenv("PROXY_PORT"))));
+    HttpURLConnection conn = (HttpURLConnection) URI.create("https://ipcrazy.com/api/v1/ip")
+        .toURL().openConnection(proxy);
+    conn.setConnectTimeout(30000);
+    conn.setReadTimeout(30000);
+    try (InputStream in = conn.getInputStream()) {
+      System.out.println(new String(in.readAllBytes()));
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## SOCKS5プロキシ
+
+動的レジデンシャルを使用する場合は、コンソールに表示される**SOCKS5ポート**を指定してください。`socks5h://` を使うことで、宛先ホスト名の名前解決がプロキシ側で実行されます。
+
+<CodeGroup>
+
+```bash cURL
+curl --proxy "socks5h://${PROXY_HOST}:${PROXY_PORT}" \
+  --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+  --max-time 30 --fail --silent --show-error \
+  "https://ipcrazy.com/api/v1/ip"
+```
+
+```python Python
+# pip install "requests[socks]"
+import os
+from urllib.parse import quote
+
+import requests
+
+user = quote(os.environ["PROXY_USERNAME"], safe="")
+password = quote(os.environ["PROXY_PASSWORD"], safe="")
+proxy = f"socks5h://{user}:{password}@{os.environ['PROXY_HOST']}:{os.environ['PROXY_PORT']}"
+
+r = requests.get("https://ipcrazy.com/api/v1/ip", proxies={"http": proxy, "https": proxy}, timeout=30)
+r.raise_for_status()
+print(r.text)
+```
+
+```javascript Node.js
+// npm install socks-proxy-agent   (ES module: save as test.mjs)
+import https from 'node:https';
+import { SocksProxyAgent } from 'socks-proxy-agent';
+
+const proxy = new URL(`socks5h://${process.env.PROXY_HOST}:${process.env.PROXY_PORT}`);
+proxy.username = process.env.PROXY_USERNAME;
+proxy.password = process.env.PROXY_PASSWORD;
+
+const agent = new SocksProxyAgent(proxy);
+https
+  .get('https://ipcrazy.com/api/v1/ip', { agent, timeout: 30000 }, (res) => res.pipe(process.stdout))
+  .on('timeout', function () { this.destroy(new Error('timeout')); });
+```
+
+```go Go
+// Go's SOCKS5 dialer already sends hostnames to the proxy, so the
+// scheme is socks5 rather than socks5h.
+proxy := &url.URL{
+	Scheme: "socks5",
+	User:   url.UserPassword(os.Getenv("PROXY_USERNAME"), os.Getenv("PROXY_PASSWORD")),
+	Host:   os.Getenv("PROXY_HOST") + ":" + os.Getenv("PROXY_PORT"),
+}
+// The rest is the same as the HTTP example.
+```
+
+</CodeGroup>
+
+## 本番スケール前のチェックリスト
+
+- すべてのリクエストにタイムアウトを設定し、アプリケーション側でHTTPステータスコードを適切にハンドリングしてください。
+- 同時接続数を制御し、一時的なエラーに対してバックオフ付きのリトライ処理を実装してください。
+- 認証情報はシークレットマネージャーまたはサーバー環境変数に保管し、リポジトリには絶対にコミットしないでください。

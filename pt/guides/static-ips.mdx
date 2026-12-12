@@ -1,0 +1,40 @@
+---
+title: IPs estáticos
+description: Credenciais white-label (static.ipcrazy.com:6616), renovação manual e renovação automática com teto de preço para IPs ISP estáticos Padrão, Nativo e Nativo de Operadora.
+---
+
+Os IPs estáticos entregues em todos os três planos — **ISP Estático Padrão** (50 regiões), **ISP Estático Nativo** (79 regiões) e **ISP Nativo de Operadora** (ASN de operadora Tier-1 dos EUA) — são gerenciados em **Meus produtos → IP Estático** no console. Cada linha mostra a região, a data de vencimento, o status e os controles independentes de renovação.
+
+## Dados de conexão
+
+Selecione **Credenciais** em qualquer IP para visualizar seu endpoint white-label dedicado (`static.ipcrazy.com:6616`), protocolo (`HTTP` / `SOCKS5`), nome de usuário e senha em dois formatos prontos para colar:
+
+```text
+http://USERNAME:PASSWORD@HOST:PORT
+HOST:PORT:USERNAME:PASSWORD
+```
+
+Os dados de conexão são buscados em tempo real somente quando você solicita. Eles não são armazenados pela ipcrazy nem no seu navegador, e recarregar a página os oculta. Seu software se conecta diretamente ao endereço do proxy.
+
+## Renovar
+
+Selecione um ou mais IPs, clique em **Renovar selecionados**, escolha um prazo e confirme. A renovação é paga com o saldo da sua carteira.
+
+- O novo prazo começa a partir do vencimento atual, portanto nenhum dia é perdido ao renovar antecipadamente.
+- O IP e seus dados de conexão (`static.ipcrazy.com:6616` + credenciais) permanecem completamente inalterados.
+- Apenas **IPs ativos e não expirados** podem ser renovados.
+- Um único pedido de renovação pode conter apenas IPs do mesmo nível de produto (Padrão, Nativo ou Nativo de Operadora).
+
+## Renovação automática
+
+Abra **Renovação** em um IP e ative **Renovar automaticamente**; em seguida, escolha o período de renovação. O console exibe o preço de cada renovação; clique em **Confirmar preço e salvar**.
+
+- O IP é renovado usando sua carteira nas 24 horas anteriores ao vencimento.
+- Cada IP é renovado como um pedido individual, por **no máximo o preço que você confirmou**.
+- Se o preço unitário aumentar, nada é cobrado. A lista indicará que o preço de renovação mudou até que você confirme o novo valor em **Renovação**.
+- Nenhuma renovação ocorre se o saldo for insuficiente; por isso, mantenha os lembretes de vencimento ativados em **Configurações → Notificações**.
+- Você pode desativar a renovação automática de qualquer IP a qualquer momento antes do vencimento.
+
+<Note>
+  Se uma renovação automática não for concluída, o IP exibirá "Última renovação automática falhou". Faça a renovação manual antes do vencimento para manter o IP.
+</Note>

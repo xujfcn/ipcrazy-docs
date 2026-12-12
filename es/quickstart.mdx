@@ -1,0 +1,44 @@
+---
+title: Inicio rápido
+description: Desde el registro de tu cuenta hasta tu primera solicitud verificada mediante proxy HTTP(S) o SOCKS5.
+---
+
+<Steps>
+  <Step title="Crea y verifica tu cuenta">
+    Regístrate en [ipcrazy.com](https://ipcrazy.com/es/dashboard) usando correo electrónico y contraseña, o mediante OAuth de **Google** o **GitHub**. Verifica tu dirección de correo electrónico para habilitar la gestión de claves API y los correos transaccionales de seguridad (recargas, pedidos y cambios de contraseña).
+  </Step>
+  <Step title="Recarga tu billetera en USD">
+    Abre **Billetera** en la consola, selecciona un monto y paga con **PayPal**, **USDT (TRC20)**, **Alipay** o **WeChat Pay**. Tu saldo en USD se actualizará automáticamente una vez confirmado el pago. Consulta [Billetera y pedidos](/es/guides/wallet-and-orders).
+  </Step>
+  <Step title="Compra IP dinámica o estática">
+    Abre **Comprar productos** y elige tu categoría:
+
+    - **IP dinámica**: selecciona **Residencial Dinámico (Por GB)** (`2 / 10 / 50 / 100 GB`, vigencia de 30 días) o contacta con soporte para **Ancho de Banda Ilimitado** (`10–1,000 Mbps`).
+    - **IP estática**: elige **ISP Estático Estándar** (`50 regiones`, 7/30d), **ISP Estático Nativo** (`79 regiones`, 7/30/90d) o **ISP Nativo de Operador** (`ASN Tier-1 EE. UU.`, 7/30/90d), luego selecciona las regiones, la cantidad y el plazo.
+
+    Los pedidos se pagan con tu billetera en USD. El inventario de IP estáticas se verifica en tiempo real para cada duración; cualquier cantidad no entregada se reembolsa automáticamente a tu billetera.
+  </Step>
+  <Step title="Copia las credenciales de la puerta de enlace de marca blanca">
+    - **IP dinámica**: abre **Mis productos → IP dinámica**, elige tu subcuenta, región de destino, modo de sesión (rotativo o fijo de 1 a 120 min) y protocolo (`HTTP` o `SOCKS5`) para generar credenciales para `gate.ipcrazy.com:2000`. Consulta [Conexiones dinámicas](/es/guides/dynamic-connections).
+    - **IP estática**: abre **Mis productos → IP estática** (Estándar / Nativa / Nativa de Operador) y haz clic en **Credenciales** para ver los datos de acceso dedicados de tu punto de conexión `static.ipcrazy.com:6616`. Consulta [IP estáticas](/es/guides/static-ips).
+  </Step>
+  <Step title="Envía una solicitud de prueba y verifica la higiene de la IP">
+    Guarda tus credenciales en variables de entorno y comprueba tu IP de salida:
+
+    ```bash
+    # Puerta de enlace residencial dinámica (gate.ipcrazy.com:2000) o ISP estática (static.ipcrazy.com:6616)
+    curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
+      --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+      --max-time 30 --fail --silent --show-error \
+      "https://ipcrazy.com/api/v1/ip"
+    ```
+
+    Para SOCKS5, usa `socks5h://` para que la resolución DNS se realice de forma remota en el proxy. También puedes comprobar la latencia, la región de salida, las listas negras DNSBL y las fugas WebRTC/DNS en nuestra [Suite de Herramientas IP](https://ipcrazy.com/es/tools) gratuita. Encontrarás más lenguajes en [Ejemplos de código](/es/guides/code-examples).
+  </Step>
+</Steps>
+
+<Warning>
+  Mantén las contraseñas de proxy fuera del código fuente, capturas de pantalla, analíticas y mensajes de soporte. La consola obtiene las credenciales bajo demanda y no las guarda en el almacenamiento del navegador.
+</Warning>
+
+Los ejemplos de shell anteriores utilizan un intérprete POSIX (Bash / zsh).

@@ -1,0 +1,47 @@
+---
+title: Residencial Dinâmico (Por GB)
+description: Saídas residenciais rotativas ou com sessão fixa de 1–120 min com precisão por cidade em 229 países, cobradas estritamente por GB.
+---
+
+O Residencial Dinâmico (Por GB) roteia cada requisição por um pool global de banda larga residencial de consumidores em **229 países e regiões**. Use rotação por requisição para coleta concorrente de dados públicos ou ative uma **sessão fixa de 1 a 120 minutos** para fluxos em lojas com várias etapas — tudo pelo gateway white-label unificado `gate.ipcrazy.com:2000`.
+
+## Especificações em resumo
+
+| Parâmetro | Especificação |
+| --- | --- |
+| **Gateway** | `gate.ipcrazy.com:2000` (entrada direta white-label) |
+| **Cobertura** | **229 países e regiões** com segmentação por país, estado/província e cidade |
+| **Protocolos** | `HTTP(S)` e `SOCKS5` (`socks5h://` recomendado para DNS remoto) |
+| **Modo de sessão** | Rotação por requisição ou sessões fixas de **1 a 120 minutos** |
+| **Unidade de cobrança** | Pacotes pré-pagos de tráfego em GB, cada um válido por **30 dias** |
+| **Relatório de uso** | Consumo diário por subconta (UTC+8), exportável em CSV |
+
+## Pacotes de tráfego disponíveis
+
+| Pacote | Tráfego | Validade | Preço de referência (USD) | Custo efetivo |
+| --- | --- | --- | --- | --- |
+| `DYNAMIC_2GB_30D_V1` | 2 GB | 30 dias | **\$5.98** | \$2.99 / GB |
+| `DYNAMIC_10GB_30D_V1` | 10 GB | 30 dias | **\$21.90** | \$2.19 / GB |
+| `DYNAMIC_50GB_30D_V1` | 50 GB | 30 dias | **\$89.50** | \$1.79 / GB |
+| `DYNAMIC_100GB_30D_V1` | 100 GB | 30 dias | **\$169.00** | \$1.69 / GB |
+
+Os preços em tempo real são sempre confirmados no console em **Comprar produtos → IP Dinâmico** e na [página de preços](https://ipcrazy.com/pt/pricing).
+
+## Como funcionam os lotes de tráfego
+
+- Comprar um pacote credita a franquia de GB correspondente na sua subconta dinâmica. Sua primeira compra provisiona a subconta automaticamente.
+- Quando você possui vários pacotes ativos, o consumo é debitado do lote que **vence primeiro**.
+- Apenas pacotes ativos e dentro da validade contam para o tráfego disponível; o tráfego não utilizado expira após a janela de 30 dias e não é acumulado.
+- A subconta é pausada automaticamente quando o tráfego restante chega a zero ou expira, e é retomada imediatamente assim que novo tráfego é adicionado.
+- Os números de consumo incluem estabelecimento de conexão, handshakes TLS, payload retransmitido e novas tentativas, sincronizados a partir de telemetria verificada do provedor de rede.
+
+<Note>
+  Sessões fixas buscam manter a mesma saída durante a janela escolhida (1–120 minutos), mas não garantem um IP permanente. Para identidade de conta de longa duração, escolha [ISP Estático Padrão](/pt/products/static-residential), [ISP Estático Nativo](/pt/products/static-native) ou [ISP Nativo de Operadora](/pt/products/carrier-native). Para cargas de trabalho de vários terabytes (> 1 TB/mês), consulte [Residencial com Banda Ilimitada](/pt/products/unlimited-residential).
+</Note>
+
+## Limitações
+
+- Criar subcontas adicionais ou transferir tráfego entre subcontas não é autoatendimento.
+- O tráfego de proxy flui diretamente do seu cliente para `gate.ipcrazy.com:2000`; a ipcrazy não intercepta tráfego nem armazena logs por requisição — apenas o consumo diário agregado é registrado.
+
+Próximo passo: [Gerar dados de conexão dinâmica](/pt/guides/dynamic-connections).

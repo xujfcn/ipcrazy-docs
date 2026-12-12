@@ -1,0 +1,62 @@
+---
+title: Présentation de l'API
+description: S'authentifier avec une clé API ipcrazy et gérer les erreurs.
+---
+
+L'API ipcrazy utilise des clés API créées depuis la console. Aujourd'hui, l'API permet à votre application de **vérifier que sa clé est valide**. Les achats, le portefeuille et la gestion des proxys s'effectuent dans la console.
+
+<Warning>
+  Une clé API n'est pas un identifiant proxy. Elle ne donne jamais accès aux proxys, et les noms d'utilisateur et mots de passe proxy ne fonctionnent jamais comme clés API.
+</Warning>
+
+## URL de base
+
+```text
+https://ipcrazy.com
+```
+
+Tous les points de terminaison se trouvent sous `/api/v1` et renvoient du JSON.
+
+## Clés API
+
+1. Vérifiez votre adresse e-mail. Les comptes non vérifiés ne peuvent pas créer de clés.
+2. Ouvrez **Clés API** dans la console, saisissez un libellé et créez la clé.
+3. Copiez immédiatement la clé. Elle commence par `ipc_live_` et n'est **affichée qu'une seule fois**.
+
+Vous pouvez détenir jusqu'à 10 clés actives. Révoquez une clé dans la console dès qu'elle n'est plus nécessaire ou qu'elle a pu fuiter ; les clés révoquées cessent immédiatement de fonctionner.
+
+Envoyez la clé en tant que jeton Bearer :
+
+```bash
+curl https://ipcrazy.com/api/v1/access \
+  -H "Authorization: Bearer ${IPCRAZY_API_KEY}"
+```
+
+Conservez vos clés sur votre serveur. Ne les intégrez jamais dans du code navigateur, des applications mobiles ou des dépôts publics.
+
+## Réponses et erreurs
+
+Les réponses réussies encapsulent le résultat dans `data`. Chaque réponse inclut un `trace_id`.
+
+Les erreurs suivent toutes le même format :
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Valid API key required",
+    "retryable": false
+  },
+  "trace_id": "9f2c7a8e-0000-4000-8000-000000000000"
+}
+```
+
+- Basez votre logique conditionnelle sur `error.code`, et non sur `message`.
+- Ne réessayez que lorsque `retryable` vaut `true`, avec temporisation exponentielle. Une réponse `429` peut inclure un en-tête `Retry-After`.
+- Communiquez le `trace_id` lorsque vous contactez le support.
+
+## Points de terminaison
+
+<Card title="Vérifier une clé API" icon="key" href="/fr/api-reference/access" horizontal>
+  `GET /api/v1/access`
+</Card>

@@ -1,0 +1,36 @@
+---
+title: Residencial com Banda Ilimitada
+description: Largura de banda residencial dedicada de 10–1.000 Mbps sem limite de consumo nos clusters das Américas, Ásia e Europa.
+---
+
+O Residencial com Banda Ilimitada foi projetado para equipes de alto volume — como coleta de dados para treinamento de IA, monitoramento de catálogos completos de e-commerce e extração de mídia — que consomem vários terabytes por mês. Em vez de pagar por GB, você reserva **largura de banda dedicada de 10 Mbps a 1.000 Mbps** sem franquia de tráfego.
+
+## Especificações em resumo
+
+| Parâmetro | Especificação |
+| --- | --- |
+| **Faixa de banda** | Porta dedicada de **10 Mbps – 1.000 Mbps**, sem limite por GB |
+| **Clusters de gateway** | Cluster de entrada dedicado nas **Américas**, **Ásia** ou **Europa** |
+| **Cobertura** | **195+ países** (segmentação geográfica em nível de país) |
+| **Protocolos** | `HTTP(S)` e `SOCKS5` (`socks5h://`) |
+| **Modo de sessão** | Rotação por requisição ou sessões fixas |
+| **Prazos disponíveis** | **1 dia / 3 dias** (testes rápidos, uso único) ou **30 / 90 / 180 dias** (renovável com descontos plurimensais) |
+
+## Quando migrar de Por GB para Banda Ilimitada
+
+| Volume mensal | Plano dinâmico recomendado | Motivo |
+| --- | --- | --- |
+| Abaixo de ~1 TB / mês, ou necessidade de segmentação por estado/cidade | [Residencial Dinâmico (Por GB)](/pt/products/dynamic-residential) | Menor custo de entrada ($5.98 / 2 GB) + precisão completa de estado/cidade em 229 países |
+| Múltiplos TB / mês, páginas pesadas em mídia, crawling contínuo | **Residencial com Banda Ilimitada** | Custo fixo previsível de banda sem tarifas por excedente |
+
+## Regras de provisionamento e renovação
+
+- Cada plano provisiona um endpoint de gateway de banda dedicado e uma subconta dimensionada para a faixa de Mbps e o cluster de entrada escolhidos.
+- **Planos de curto prazo (1 dia / 3 dias)** são voltados para picos de coleta ou benchmarks de throughput e são de uso único (não renováveis).
+- **Planos padrão (30 / 90 / 180 dias)** suportam renovação e oferecem descontos progressivos para múltiplos meses.
+- Atualmente provisionado via atendimento dedicado pelo suporte ao vivo enquanto o checkout self-service no console é implantado. Fale conosco pelo widget de chat em [ipcrazy.com](https://ipcrazy.com/pt/products/unlimited-residential-proxies) informando a taxa de Mbps desejada, a região do cluster e o prazo.
+
+## Limitações
+
+- A Banda Ilimitada suporta **apenas segmentação em nível de país** (filtragem por estado/província e cidade exige o [Residencial Dinâmico Por GB](/pt/products/dynamic-residential)).
+- O throughput dedicado é limitado pelo teto de Mbps contratado e pelo perfil de conexões simultâneas.

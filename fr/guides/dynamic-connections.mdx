@@ -1,0 +1,49 @@
+---
+title: Connexions dynamiques
+description: Générer les paramètres de connexion pour un sous-compte résidentiel dynamique.
+---
+
+Les paramètres de connexion résidentielle dynamique sont générés à la demande dans la console et acheminés directement via notre passerelle en marque blanche **`gate.ipcrazy.com:2000`**. Vos logiciels se connectent directement à la passerelle — le trafic proxy ne passe jamais par les serveurs web ou console d'ipcrazy.
+
+## Prérequis
+
+La page **Mes produits → Résidentiel dynamique** indique l'avancement de votre configuration. Vous pouvez générer des paramètres de connexion dès que toutes les conditions suivantes sont réunies :
+
+- un sous-compte dynamique vous a été attribué (votre premier achat de trafic le crée automatiquement) ;
+- le sous-compte dispose de trafic disponible ;
+- le sous-compte est actif auprès du fournisseur réseau.
+
+## Générer les paramètres de connexion
+
+<Steps>
+  <Step title="Choisir un sous-compte">
+    Ouvrez **Mes produits → Résidentiel dynamique** et sélectionnez un sous-compte sous **Paramètres de connexion**. Seuls les sous-comptes actifs disposant encore de trafic sont affichés.
+  </Step>
+  <Step title="Choisir une région">
+    Laissez **N'importe quelle région**, ou ciblez jusqu'à **229 pays**, ainsi que l'État/la province et la ville lorsqu'ils sont disponibles.
+  </Step>
+  <Step title="Choisir le mode d'IP">
+    - **Rotatif** : l'IP de sortie peut changer d'une requête à l'autre.
+    - **Session persistante** : conservez la même IP de sortie pendant 1 à 120 minutes.
+  </Step>
+  <Step title="Choisir un protocole">
+    **HTTP** ou **SOCKS5**. Le proxy HTTP achemine également les destinations HTTPS.
+  </Step>
+  <Step title="Générer et copier">
+    La console affiche l'hôte, le port HTTP, le port SOCKS5, le nom d'utilisateur et le mot de passe, ainsi que des exemples prêts à exécuter pour cURL, Python, Node.js, Go et Java.
+  </Step>
+</Steps>
+
+Les paramètres générés correspondent aux réglages que vous avez choisis. Générez de nouveaux paramètres dès que vous modifiez la région, le mode d'IP ou le protocole.
+
+<Warning>
+  Les paramètres de connexion ne restent affichés sur la page que jusqu'à ce que vous les masquiez, rechargiez la page ou sélectionniez un autre sous-compte. Copiez-les directement dans votre gestionnaire de secrets ou votre environnement serveur.
+</Warning>
+
+## SOCKS5 et DNS
+
+Utilisez `socks5h://` afin que les noms d'hôte de destination soient résolus à distance côté proxy (comme avec un proxy HTTP). Un simple `socks5://` effectue la résolution DNS sur votre machine locale et peut provoquer des fuites DNS régionales. Vérifiez votre configuration à tout moment grâce à notre [Test de fuite DNS](https://ipcrazy.com/fr/tools/dns-leak-test) et notre [Testeur de proxy](https://ipcrazy.com/fr/tools/proxy-checker) gratuits.
+
+## Consommation
+
+La section **Mes produits → Résidentiel dynamique → Détails de consommation** affiche le trafic restant, les dates d'expiration des forfaits et la consommation quotidienne par sous-compte sur les 7 ou 30 derniers jours (dates en UTC+8), avec export CSV. Le trafic proxy ne transitant pas par ipcrazy, aucun journal par requête n'est disponible.

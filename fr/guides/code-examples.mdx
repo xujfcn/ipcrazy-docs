@@ -1,0 +1,186 @@
+---
+title: Exemples de code
+description: Envoyer une requête via un proxy ipcrazy en cURL, Python, Node.js, Go et Java.
+---
+
+La console génère ces exemples préremplis avec vos véritables paramètres de connexion. Les versions ci-dessous les lisent plutôt depuis des variables d'environnement afin qu'aucun mot de passe ne soit écrit dans votre code :
+
+```bash
+# Dynamic Residential: gate.ipcrazy.com:2000
+# Static ISP (Standard / Native / Carrier Native): static.ipcrazy.com:6616
+export PROXY_HOST="gate.ipcrazy.com"
+export PROXY_PORT="2000"
+export PROXY_USERNAME="username-from-console"
+export PROXY_PASSWORD="password-from-console"
+```
+
+Chaque exemple interroge `https://ipcrazy.com/api/v1/ip`, qui renvoie l'adresse IP de sortie, avec un délai d'expiration de 30 secondes. Exécutez-le une fois et comparez l'IP obtenue avec la ressource ou la région attendue. Avec les sessions dynamiques rotatives, les requêtes suivantes peuvent utiliser une sortie différente.
+
+## Proxy HTTP
+
+Fonctionne avec le résidentiel dynamique (port HTTP) et avec les IP statiques dont le protocole est HTTP. Les destinations HTTPS sont acheminées par tunnel via le proxy HTTP.
+
+<CodeGroup>
+
+```bash cURL
+curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
+  --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+  --max-time 30 --fail --silent --show-error \
+  "https://ipcrazy.com/api/v1/ip"
+```
+
+```python Python
+# pip install requests
+import os
+from urllib.parse import quote
+
+import requests
+
+user = quote(os.environ["PROXY_USERNAME"], safe="")
+password = quote(os.environ["PROXY_PASSWORD"], safe="")
+proxy = f"http://{user}:{password}@{os.environ['PROXY_HOST']}:{os.environ['PROXY_PORT']}"
+
+r = requests.get("https://ipcrazy.com/api/v1/ip", proxies={"http": proxy, "https": proxy}, timeout=30)
+r.raise_for_status()
+print(r.text)
+```
+
+```javascript Node.js
+// npm install https-proxy-agent   (ES module: save as test.mjs)
+import https from 'node:https';
+import { HttpsProxyAgent } from 'https-proxy-agent';
+
+const proxy = new URL(`http://${process.env.PROXY_HOST}:${process.env.PROXY_PORT}`);
+proxy.username = process.env.PROXY_USERNAME;
+proxy.password = process.env.PROXY_PASSWORD;
+
+const agent = new HttpsProxyAgent(proxy);
+https
+  .get('https://ipcrazy.com/api/v1/ip', { agent, timeout: 30000 }, (res) => res.pipe(process.stdout))
+  .on('timeout', function () { this.destroy(new Error('timeout')); });
+```
+
+```go Go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"time"
+)
+
+func main() {
+	proxy := &url.URL{
+		Scheme: "http",
+		User:   url.UserPassword(os.Getenv("PROXY_USERNAME"), os.Getenv("PROXY_PASSWORD")),
+		Host:   os.Getenv("PROXY_HOST") + ":" + os.Getenv("PROXY_PORT"),
+	}
+	client := &http.Client{
+		Timeout:   30 * time.Second,
+		Transport: &http.Transport{Proxy: http.ProxyURL(proxy)},
+	}
+	resp, err := client.Get("https://ipcrazy.com/api/v1/ip")
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+	body, _ := io.ReadAll(resp.Body)
+	fmt.Println(string(body))
+}
+```
+
+```java Java
+import java.io.InputStream;
+import java.net.*;
+
+public class ProxyTest {
+  public static void main(String[] args) throws Exception {
+    // Allows Basic proxy authentication for HTTPS tunnels.
+    System.setProperty("jdk.http.auth.tunneling.disabledSchemes", "");
+    String user = System.getenv("PROXY_USERNAME");
+    String pass = System.getenv("PROXY_PASSWORD");
+    Authenticator.setDefault(new Authenticator() {
+      protected PasswordAuthentication getPasswordAuthentication() {
+        return new PasswordAuthentication(user, pass.toCharArray());
+      }
+    });
+    Proxy proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(
+        System.getenv("PROXY_HOST"), Integer.parseInt(System.getenv("PROXY_PORT"))));
+    HttpURLConnection conn = (HttpURLConnection) URI.create("https://ipcrazy.com/api/v1/ip")
+        .toURL().openConnection(proxy);
+    conn.setConnectTimeout(30000);
+    conn.setReadTimeout(30000);
+    try (InputStream in = conn.getInputStream()) {
+      System.out.println(new String(in.readAllBytes()));
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Proxy SOCKS5
+
+Pour le résidentiel dynamique, utilisez le **port SOCKS5** fourni dans la console. `socks5h://` résout les noms d'hôte de destination côté proxy.
+
+<CodeGroup>
+
+```bash cURL
+curl --proxy "socks5h://${PROXY_HOST}:${PROXY_PORT}" \
+  --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+  --max-time 30 --fail --silent --show-error \
+  "https://ipcrazy.com/api/v1/ip"
+```
+
+```python Python
+# pip install "requests[socks]"
+import os
+from urllib.parse import quote
+
+import requests
+
+user = quote(os.environ["PROXY_USERNAME"], safe="")
+password = quote(os.environ["PROXY_PASSWORD"], safe="")
+proxy = f"socks5h://{user}:{password}@{os.environ['PROXY_HOST']}:{os.environ['PROXY_PORT']}"
+
+r = requests.get("https://ipcrazy.com/api/v1/ip", proxies={"http": proxy, "https": proxy}, timeout=30)
+r.raise_for_status()
+print(r.text)
+```
+
+```javascript Node.js
+// npm install socks-proxy-agent   (ES module: save as test.mjs)
+import https from 'node:https';
+import { SocksProxyAgent } from 'socks-proxy-agent';
+
+const proxy = new URL(`socks5h://${process.env.PROXY_HOST}:${process.env.PROXY_PORT}`);
+proxy.username = process.env.PROXY_USERNAME;
+proxy.password = process.env.PROXY_PASSWORD;
+
+const agent = new SocksProxyAgent(proxy);
+https
+  .get('https://ipcrazy.com/api/v1/ip', { agent, timeout: 30000 }, (res) => res.pipe(process.stdout))
+  .on('timeout', function () { this.destroy(new Error('timeout')); });
+```
+
+```go Go
+// Go's SOCKS5 dialer already sends hostnames to the proxy, so the
+// scheme is socks5 rather than socks5h.
+proxy := &url.URL{
+	Scheme: "socks5",
+	User:   url.UserPassword(os.Getenv("PROXY_USERNAME"), os.Getenv("PROXY_PASSWORD")),
+	Host:   os.Getenv("PROXY_HOST") + ":" + os.Getenv("PROXY_PORT"),
+}
+// The rest is the same as the HTTP example.
+```
+
+</CodeGroup>
+
+## Avant de monter en charge
+
+- Définissez un délai d'expiration sur chaque requête et gérez les codes d'état HTTP dans votre application.
+- Limitez la concurrence et ajoutez des tentatives avec temporisation exponentielle (backoff) pour les erreurs transitoires.
+- Stockez vos identifiants dans un gestionnaire de secrets ou dans l'environnement serveur, jamais dans un dépôt de code.

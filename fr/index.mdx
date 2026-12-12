@@ -1,0 +1,62 @@
+---
+title: Introduction
+description: Proxys IP dynamique (au Go et bande passante illimitée) et ISP statique (Standard, Natif et Natif Opérateur), gérés depuis un portefeuille USD unique et une passerelle en marque blanche.
+---
+
+ipcrazy propose **deux catégories de proxys déclinées en cinq gammes spécialisées** pour le commerce transfrontalier, les pipelines de données publiques, la vérification publicitaire et les développeurs. Rechargez votre portefeuille en USD, achetez la gamme dont vous avez besoin dans la console et connectez directement vos logiciels à nos passerelles en marque blanche (`gate.ipcrazy.com:2000` pour le résidentiel dynamique et `static.ipcrazy.com:6616` pour l'ISP statique). Le trafic proxy ne transite jamais par le site web ni par les serveurs de la console d'ipcrazy.
+
+## Gammes de produits
+
+<CardGroup cols={2}>
+  <Card title="Résidentiel dynamique (au Go)" icon="arrows-rotate" href="/fr/products/dynamic-residential">
+    229 pays avec ciblage par État et par ville, rotation par requête ou sessions persistantes de 1 à 120 min. À partir de 5,98 $ / 2 Go (validité de 30 jours).
+  </Card>
+  <Card title="Résidentiel bande passante illimitée" icon="gauge-high" href="/fr/products/unlimited-residential">
+    Bande passante résidentielle dédiée de 10 à 1 000 Mbps sans plafond de Go sur les clusters Amériques, Asie et Europe.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={3}>
+  <Card title="ISP statique standard" icon="house-signal" href="/fr/products/static-residential">
+    50 régions, sorties ISP fixes dédiées pour 7 ou 30 jours. À partir de 2,25 $ / 7 jours.
+  </Card>
+  <Card title="ISP statique natif" icon="location-dot" href="/fr/products/static-native">
+    79 régions natives à allocation locale avec GeoIP cohérente pour 7, 30 ou 90 jours. À partir de 4,00 $ / 7 jours.
+  </Card>
+  <Card title="ISP natif opérateur" icon="shield-check" href="/fr/products/carrier-native">
+    ASN d'opérateurs haut débit résidentiels américains Tier-1 (ex. Comcast) pour 7, 30 ou 90 jours. À partir de 4,50 $ / 7 jours.
+  </Card>
+</CardGroup>
+
+## Choisir un produit
+
+| Catégorie | Gamme | Couverture et caractéristiques | Facturation et tarif indicatif | Cas d'usage recommandés |
+| --- | --- | --- | --- | --- |
+| **IP dynamique** | [Résidentiel dynamique (au Go)](/fr/products/dynamic-residential) | 229 pays (État et ville), rotation ou session persistante 1–120 min | 2 Go `$5.98` / 10 Go `$21.90` / 50 Go `$89.50` / 100 Go `$169.00` (30 j) | Veille tarifaire, suivi SERP, QA publicitaire, scraping multi-géo |
+| **IP dynamique** | [Bande passante illimitée](/fr/products/unlimited-residential) | 195+ pays (niveau pays), 10–1 000 Mbps dédiés | Mbps sur mesure × 1 / 3 / 30 / 90 / 180 jours (sans plafond de Go) | Exploration web multi-To, corpus IA, pipelines médias |
+| **IP statique** | [ISP statique standard](/fr/products/static-residential) | 50 régions, sortie ISP fixe dédiée | À partir de `$2.25 / 7 j` ou `$4.49 / 30 j` (tarifs dégressifs par volume) | Connexions boutique courantes, API sur liste blanche, QA |
+| **IP statique** | [ISP statique natif](/fr/products/static-native) | 79 régions natives (dont villes US), GeoIP cohérente | `$4.00–$10.00 / 7 j`, `$8.00–$20.00 / 30 j`, `$24.00–$60.00 / 90 j` | TikTok, Amazon, Meta, Shopify et opérations multi-boutiques |
+| **IP statique** | [ISP natif opérateur](/fr/products/carrier-native) | ASN opérateur haut débit grand public US Tier-1 | `$4.50 / 7 j`, `$9.00 / 30 j`, `$27.00 / 90 j` | Comptes publicitaires critiques, portails de paiement et contrôle des risques strict |
+
+Vous hésitez sur la gamme adaptée ? Utilisez l'**assistant Proxy** de la console ou vérifiez votre configuration actuelle avec notre [Suite d'outils IP](https://ipcrazy.com/fr/tools) gratuite (recherche IP, vérification sur 16 listes noires DNSBL, testeur de proxy et tests de fuite WebRTC/DNS).
+
+## Fonctionnement
+
+<Steps>
+  <Step title="Créer un compte">
+    Inscrivez-vous sur [ipcrazy.com](https://ipcrazy.com/fr/dashboard) avec votre e-mail et un mot de passe, ou via OAuth Google ou GitHub.
+  </Step>
+  <Step title="Recharger votre portefeuille USD">
+    Payez avec PayPal, USDT (TRC20), Alipay ou WeChat Pay. Tous les soldes, devis et commandes sont réglés en dollars américains (USD).
+  </Step>
+  <Step title="Acheter une IP dynamique ou statique">
+    Choisissez IP dynamique ou IP statique dans la console. Les commandes sont débitées de votre portefeuille et livrées automatiquement, avec notifications par e-mail lors des rechargements et achats.
+  </Step>
+  <Step title="Se connecter en HTTP(S) ou SOCKS5">
+    Copiez vos identifiants de passerelle en marque blanche (`gate.ipcrazy.com:2000` ou `static.ipcrazy.com:6616`) et vérifiez la connectivité via `https://ipcrazy.com/api/v1/ip`.
+  </Step>
+</Steps>
+
+<Card title="Démarrage rapide" icon="rocket" href="/fr/quickstart" horizontal>
+  Effectuez votre première requête proxy HTTP(S) ou SOCKS5 en environ cinq minutes.
+</Card>

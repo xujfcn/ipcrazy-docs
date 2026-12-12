@@ -1,0 +1,10 @@
+---
+title: API-Schlüssel verifizieren
+openapi: api-reference/openapi.json GET /api/v1/access
+---
+
+Verwenden Sie diesen Endpunkt, um zu prüfen, ob Ihre Anwendung mit einem gültigen Schlüssel konfiguriert ist – beispielsweise beim Start oder in einem Health-Check. Er gibt das Konto und den Schlüssel zurück, mit dem die Anfrage authentifiziert wurde.
+
+`proxy_enabled` ist immer `false`: API-Schlüssel gewähren niemals Proxy-Zugriff. Rufen Sie Proxy-Verbindungsdaten direkt in der Konsole ab.
+
+Eine `401`-Antwort bedeutet, dass der Schlüssel fehlt, ungültig formatiert oder widerrufen wurde oder das zugehörige Konto gesperrt bzw. noch nicht verifiziert ist. Wiederholen Sie eine `401`-Anfrage nicht mit demselben Schlüssel.

@@ -1,0 +1,10 @@
+---
+title: Verificar uma chave de API
+openapi: api-reference/openapi.json GET /api/v1/access
+---
+
+Use este endpoint para confirmar que sua aplicação está configurada com uma chave válida, por exemplo na inicialização ou em um health check. Ele retorna a conta e a chave com as quais a requisição foi autenticada.
+
+`proxy_enabled` é sempre `false`: chaves de API nunca concedem acesso a proxies. Obtenha os dados de conexão de proxy no console.
+
+Uma resposta `401` indica que a chave está ausente, malformada ou revogada, ou que a conta associada está suspensa ou ainda não foi verificada. Não repita uma requisição `401` com a mesma chave.

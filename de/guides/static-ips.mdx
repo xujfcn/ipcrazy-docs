@@ -1,0 +1,40 @@
+---
+title: Statische IPs
+description: White-Label-Zugangsdaten (static.ipcrazy.com:6616), manuelle Verlängerung und automatische Verlängerung mit Preisobergrenze für Standard, Native und Carrier Native Static ISP-IPs.
+---
+
+Bereitgestellte statische IPs aller drei Stufen – **Standard Static ISP** (50 Regionen), **Native Static ISP** (79 Regionen) und **Carrier Native ISP** (US-Tier-1-Carrier-ASN) – werden in der Konsole unter **Meine Produkte → Statische IP** verwaltet. Jede Zeile zeigt Region, Ablaufdatum, Status und individuelle Verlängerungsoptionen an.
+
+## Verbindungsdaten
+
+Wählen Sie bei einer beliebigen IP **Zugangsdaten**, um den dedizierten White-Label-Endpunkt (`static.ipcrazy.com:6616`), das Protokoll (`HTTP` / `SOCKS5`), den Benutzernamen und das Passwort in zwei direkt einfügbaren Formaten anzuzeigen:
+
+```text
+http://USERNAME:PASSWORD@HOST:PORT
+HOST:PORT:USERNAME:PASSWORD
+```
+
+Verbindungsdaten werden erst bei Ihrem Abruf live geladen. Sie werden weder bei ipcrazy noch in Ihrem Browser gespeichert, und ein Neuladen der Seite blendet sie wieder aus. Ihre Software verbindet sich direkt mit der Proxy-Adresse.
+
+## Verlängern
+
+Wählen Sie eine oder mehrere IPs aus, klicken Sie auf **Ausgewählte verlängern**, wählen Sie eine Laufzeit und bestätigen Sie. Die Verlängerung wird über Ihr Wallet bezahlt.
+
+- Die neue Laufzeit schließt an das aktuelle Ablaufdatum an, sodass bei einer vorzeitigen Verlängerung keine Zeit verloren geht.
+- Die IP und ihre Verbindungsdaten (`static.ipcrazy.com:6616` + Zugangsdaten) bleiben vollständig unverändert.
+- Es können nur **aktive, nicht abgelaufene IPs** verlängert werden.
+- Ein einzelner Verlängerungsauftrag darf nur IPs derselben Produktstufe (Standard, Native oder Carrier Native) enthalten.
+
+## Automatische Verlängerung
+
+Öffnen Sie bei einer IP **Verlängerung**, aktivieren Sie **Automatisch verlängern** und wählen Sie den Verlängerungszeitraum. Die Konsole zeigt den Preis jeder Verlängerung an; klicken Sie auf **Preis bestätigen und speichern**.
+
+- Die IP wird innerhalb der 24 Stunden vor ihrem Ablauf automatisch über Ihr Wallet verlängert.
+- Jede IP wird als eigene Bestellung verlängert – für **höchstens den von Ihnen bestätigten Preis**.
+- Steigt der Stückpreis, erfolgt keine Abbuchung. Die Liste zeigt an, dass sich der Verlängerungspreis geändert hat, bis Sie den neuen Preis unter **Verlängerung** bestätigen.
+- Ist Ihr Guthaben zu niedrig, erfolgt keine Verlängerung. Lassen Sie daher die Ablauferinnerungen unter **Einstellungen → Benachrichtigungen** aktiviert.
+- Sie können die automatische Verlängerung für jede IP jederzeit vor Ablauf deaktivieren.
+
+<Note>
+  Falls eine automatische Verlängerung fehlgeschlagen ist, zeigt die IP den Hinweis „Letzte automatische Verlängerung fehlgeschlagen“ an. Verlängern Sie die IP rechtzeitig manuell vor Ablauf, um sie zu behalten.
+</Note>

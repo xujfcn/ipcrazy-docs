@@ -1,0 +1,62 @@
+---
+title: Resumen de la API
+description: Autentícate con una clave API de ipcrazy y gestiona los errores.
+---
+
+La API de ipcrazy utiliza claves API creadas en la consola. Actualmente, la API permite a tu aplicación **verificar que su clave es válida**. Las compras, la billetera y la gestión de proxies se realizan desde la consola.
+
+<Warning>
+  Una clave API no es una credencial de proxy. Nunca otorga acceso al proxy, y los nombres de usuario y contraseñas de proxy nunca funcionan como claves API.
+</Warning>
+
+## URL base
+
+```text
+https://ipcrazy.com
+```
+
+Todos los puntos de conexión están bajo `/api/v1` y devuelven JSON.
+
+## Claves API
+
+1. Verifica tu dirección de correo electrónico. Las cuentas sin verificar no pueden crear claves.
+2. Abre **Claves API** en la consola, introduce una etiqueta y crea la clave.
+3. Copia la clave de inmediato. Comienza por `ipc_live_` y se **muestra una sola vez**.
+
+Puedes mantener hasta 10 claves activas. Revoca una clave en la consola en cuanto deje de ser necesaria o sospeches que se haya filtrado; las claves revocadas dejan de funcionar al instante.
+
+Envía la clave como token Bearer:
+
+```bash
+curl https://ipcrazy.com/api/v1/access \
+  -H "Authorization: Bearer ${IPCRAZY_API_KEY}"
+```
+
+Guarda las claves en tu servidor. No las incrustes en código de navegador, aplicaciones móviles ni repositorios públicos.
+
+## Respuestas y errores
+
+Las respuestas exitosas envuelven el resultado en `data`. Todas las respuestas incluyen un `trace_id`.
+
+Los errores siguen una estructura uniforme:
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Valid API key required",
+    "retryable": false
+  },
+  "trace_id": "9f2c7a8e-0000-4000-8000-000000000000"
+}
+```
+
+- Bifurca tu lógica según `error.code`, no según `message`.
+- Reintenta únicamente cuando `retryable` sea `true`, aplicando retroceso exponencial. Una respuesta `429` puede incluir el encabezado `Retry-After`.
+- Indica el `trace_id` cuando contactes con soporte.
+
+## Puntos de conexión
+
+<Card title="Verificar una clave API" icon="key" href="/es/api-reference/access" horizontal>
+  `GET /api/v1/access`
+</Card>

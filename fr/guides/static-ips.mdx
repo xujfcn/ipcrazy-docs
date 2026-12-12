@@ -1,0 +1,40 @@
+---
+title: IP statiques
+description: Identifiants en marque blanche (static.ipcrazy.com:6616), renouvellement manuel et renouvellement automatique plafonné pour les IP ISP statiques Standard, Natif et Natif opérateur.
+---
+
+Les IP statiques livrées sur les trois gammes — **ISP statique standard** (50 régions), **ISP statique natif** (79 régions) et **ISP natif opérateur** (ASN opérateur US Tier-1) — se gèrent dans la console sous **Mes produits → IP statique**. Chaque ligne indique sa région, sa date d'expiration, son statut et ses options de renouvellement indépendantes.
+
+## Paramètres de connexion
+
+Cliquez sur **Identifiants** sur n'importe quelle IP pour afficher son point d'accès dédié en marque blanche (`static.ipcrazy.com:6616`), son protocole (`HTTP` / `SOCKS5`), son nom d'utilisateur et son mot de passe dans deux formats prêts à coller :
+
+```text
+http://USERNAME:PASSWORD@HOST:PORT
+HOST:PORT:USERNAME:PASSWORD
+```
+
+Les paramètres de connexion sont récupérés en direct uniquement lorsque vous les demandez. Ils ne sont stockés ni par ipcrazy ni dans votre navigateur, et le rechargement de la page les masque. Votre logiciel se connecte directement à l'adresse du proxy.
+
+## Renouveler
+
+Sélectionnez une ou plusieurs IP, cliquez sur **Renouveler la sélection**, choisissez une durée et confirmez. Le renouvellement est débité de votre portefeuille.
+
+- La nouvelle période démarre à compter de la date d'expiration actuelle : aucun jour n'est perdu en cas de renouvellement anticipé.
+- L'IP et ses paramètres de connexion (`static.ipcrazy.com:6616` + identifiants) restent strictement inchangés.
+- Seules les **IP actives et non expirées** peuvent être renouvelées.
+- Une même commande de renouvellement ne peut contenir que des IP d'une seule gamme (Standard, Natif ou Natif opérateur).
+
+## Renouvellement automatique
+
+Ouvrez **Renouvellement** sur une IP, activez **Renouveler automatiquement**, puis choisissez la période de renouvellement. La console affiche le prix de chaque renouvellement ; cliquez sur **Confirmer le prix et enregistrer**.
+
+- L'IP est renouvelée depuis votre portefeuille dans les 24 heures précédant son expiration.
+- Chaque IP est renouvelée via sa propre commande, pour un montant **n'excédant jamais le prix que vous avez confirmé**.
+- Si le prix unitaire augmente, aucun débit n'est effectué. La liste indique que le prix de renouvellement a changé jusqu'à ce que vous confirmiez le nouveau prix dans **Renouvellement**.
+- Aucun renouvellement n'est déclenché si votre solde est insuffisant : laissez donc les rappels d'expiration activés dans **Paramètres → Notifications**.
+- Vous pouvez désactiver le renouvellement automatique pour n'importe quelle IP à tout moment avant son expiration.
+
+<Note>
+  Si un renouvellement automatique échoue, l'IP affiche « Échec du dernier renouvellement automatique ». Renouvelez-la manuellement avant son expiration afin de la conserver.
+</Note>

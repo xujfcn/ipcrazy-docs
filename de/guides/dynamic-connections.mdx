@@ -1,0 +1,49 @@
+---
+title: Dynamische Verbindungen
+description: Verbindungsdaten für ein dynamisches Residential-Unterkonto generieren.
+---
+
+Verbindungsdaten für dynamische Residential-Proxys werden in der Konsole pro Anforderung generiert und direkt über unser White-Label-Gateway **`gate.ipcrazy.com:2000`** geroutet. Ihre Software verbindet sich unmittelbar mit dem Gateway – Proxy-Datenverkehr läuft niemals über die Website- oder Konsolenserver von ipcrazy.
+
+## Voraussetzungen
+
+Die Seite **Meine Produkte → Dynamische Residential-Proxys** zeigt Ihren Einrichtungsfortschritt an. Sie können Verbindungsdaten generieren, sobald alle folgenden Bedingungen erfüllt sind:
+
+- Ihnen wurde ein dynamisches Unterkonto zugewiesen (dieses wird mit Ihrem ersten Traffic-Kauf automatisch erstellt);
+- das Unterkonto verfügt über verfügbares Datenvolumen;
+- das Unterkonto ist beim Netzwerkanbieter aktiv.
+
+## Verbindungsdaten generieren
+
+<Steps>
+  <Step title="Unterkonto auswählen">
+    Öffnen Sie **Meine Produkte → Dynamische Residential-Proxys** und wählen Sie unter **Verbindungsdaten** ein Unterkonto aus. Es werden nur aktive Unterkonten mit verbleibendem Traffic angezeigt.
+  </Step>
+  <Step title="Region auswählen">
+    Belassen Sie **Beliebige Region** oder grenzen Sie das Ziel auf bis zu **229 Länder** sowie – sofern verfügbar – Bundesland/Provinz und Stadt ein.
+  </Step>
+  <Step title="IP-Modus auswählen">
+    - **Rotierend**: Der Exit kann sich zwischen einzelnen Anfragen ändern.
+    - **Sticky-Sitzung**: Behält denselben Exit für 1–120 Minuten bei.
+  </Step>
+  <Step title="Protokoll auswählen">
+    **HTTP** oder **SOCKS5**. Der HTTP-Proxy transportiert ebenfalls HTTPS-Ziele.
+  </Step>
+  <Step title="Generieren und kopieren">
+    Die Konsole zeigt Host, HTTP-Port, SOCKS5-Port, Benutzername und Passwort sowie sofort ausführbare Beispiele für cURL, Python, Node.js, Go und Java an.
+  </Step>
+</Steps>
+
+Die generierten Daten gelten für die von Ihnen gewählten Einstellungen. Generieren Sie neue Verbindungsdaten, sobald Sie Region, IP-Modus oder Protokoll ändern.
+
+<Warning>
+  Verbindungsdaten bleiben auf der Seite nur sichtbar, bis Sie sie ausblenden, die Seite neu laden oder ein anderes Unterkonto wählen. Kopieren Sie sie direkt in Ihren Secret-Manager oder Ihre Serverumgebung.
+</Warning>
+
+## SOCKS5 und DNS
+
+Verwenden Sie `socks5h://`, damit Ziel-Hostnamen remote über den Proxy aufgelöst werden (analog zum Verhalten eines HTTP-Proxys). Ein einfaches `socks5://` löst DNS auf Ihrem lokalen Rechner auf und kann regionale DNS-Leaks verursachen. Prüfen Sie Ihre Konfiguration jederzeit mit unserem kostenlosen [DNS-Leak-Test](https://ipcrazy.com/de/tools/dns-leak-test) und [Proxy-Checker](https://ipcrazy.com/de/tools/proxy-checker).
+
+## Nutzung
+
+Unter **Meine Produkte → Dynamische Residential-Proxys → Nutzungsdetails** sehen Sie das verbleibende Datenvolumen, die Ablaufdaten Ihrer Pakete sowie die tägliche Nutzung je Unterkonto für die letzten 7 oder 30 Tage (Datumsangaben in UTC+8). Die Daten lassen sich als CSV exportieren. Da der Proxy-Datenverkehr nicht über ipcrazy läuft, stehen keine Protokolle einzelner Anfragen zur Verfügung.

@@ -1,0 +1,36 @@
+---
+title: ISP Nativo de Operadora
+description: IPs estáticos topo de linha em ASNs de operadoras de banda larga residencial Tier-1 dos EUA (ex.: Comcast) para contas de alta sensibilidade.
+---
+
+O ISP Nativo de Operadora é o plano estático dedicado de maior pureza da ipcrazy. Diferentemente de faixas ISP comerciais locadas, esses IPs são anunciados diretamente sob **ASNs de operadoras de banda larga residencial Tier-1 dos EUA** (como a Comcast Cable), reduzindo atritos em plataformas de anúncios rigorosas, portais de pagamento e lojas principais de e-commerce.
+
+## Especificações em resumo
+
+| Parâmetro | Especificação |
+| --- | --- |
+| **Gateway** | `static.ipcrazy.com:6616` (endpoint estático white-label dedicado) |
+| **Cobertura** | **EUA** (ASN de operadora de banda larga residencial Tier-1 dos EUA) |
+| **Protocolos** | `HTTP(S)` e `SOCKS5` (`socks5h://`) |
+| **Prazos** | **7 dias**, **30 dias** ou **90 dias** |
+| **Preço em tempo real (USD)** | **\$4.50 / 7 dias** · **\$9.00 / 30 dias** · **\$27.00 / 90 dias** |
+| **Entrega** | Automática após pagamento via carteira com reserva de estoque em tempo real |
+| **Renovação** | Extensão contínua do mesmo IP dentro do prazo; compatível com renovação automática com teto de preço |
+
+## Diferença entre ISP Nativo de Operadora, Padrão e Nativo
+
+| Plano | ASN e alocação | Prazos | Mais indicado para |
+| --- | --- | --- | --- |
+| [ISP Estático Padrão](/pt/products/static-residential) | Faixas ISP comerciais dedicadas (50 regiões) | 7 / 30 dias | Painéis rotineiros, QA, APIs com lista de permissão |
+| [ISP Estático Nativo](/pt/products/static-native) | Faixas ISP nativas registradas localmente (79 regiões) | 7 / 30 / 90 dias | TikTok, Amazon, Shopify, operações sociais multipaís |
+| **ISP Nativo de Operadora** | **ASN de operadora de banda larga residencial Tier-1 dos EUA (EUA)** | **7 / 30 / 90 dias** | **Contas principais de anúncios, portais financeiros/de pagamento, lojas principais nos EUA** |
+
+## Dicas de compra e ciclo de vida
+
+1. Abra **Comprar produtos → IP Estático → ISP Nativo de Operadora** no console, escolha a quantidade e o prazo (`7`, `30` ou `90 dias`) e confirme o checkout na sua carteira em USD.
+2. Gerencie as credenciais ativas em **Meus produtos → IP Estático → ISP Nativo de Operadora**.
+3. **Recomendado**: Ative a **renovação automática com teto de preço** em **Renovação** logo após a entrega. O estoque de ISP Nativo de Operadora é escasso; renovar dentro do prazo garante que você mantenha exatamente o mesmo IP sem interrupções, e a ipcrazy nunca cobra automaticamente acima do limite de preço confirmado por você.
+
+<Tip>
+  Antes de entrar em uma conta principal, faça uma verificação de 60 segundos no perfil do seu navegador usando [Consulta de IP](https://ipcrazy.com/pt/tools/ip-lookup), [Verificação de Blacklist de IP](https://ipcrazy.com/pt/tools/ip-blacklist-check) e [Teste de Vazamento de IP](https://ipcrazy.com/pt/tools/ipleak) para confirmar que WebRTC e DNS não estão vazando para a sua rede local.
+</Tip>

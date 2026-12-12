@@ -1,0 +1,62 @@
+---
+title: Visão geral da API
+description: Autentique-se com uma chave de API da ipcrazy e trate erros.
+---
+
+A API da ipcrazy utiliza chaves de API criadas no console. Atualmente, a API permite que sua aplicação **verifique se a chave é válida**. Compras, carteira e gerenciamento de proxies são realizados no console.
+
+<Warning>
+  Uma chave de API não é uma credencial de proxy. Ela nunca concede acesso a proxies, e nomes de usuário e senhas de proxy nunca funcionam como chaves de API.
+</Warning>
+
+## URL base
+
+```text
+https://ipcrazy.com
+```
+
+Todos os endpoints ficam em `/api/v1` e retornam JSON.
+
+## Chaves de API
+
+1. Verifique seu endereço de e-mail. Contas não verificadas não podem criar chaves.
+2. Abra **Chaves de API** no console, informe um rótulo e crie a chave.
+3. Copie a chave imediatamente. Ela começa com `ipc_live_` e é **exibida apenas uma vez**.
+
+Você pode manter até 10 chaves ativas. Revogue uma chave no console assim que ela não for mais necessária ou houver suspeita de vazamento; chaves revogadas param de funcionar imediatamente.
+
+Envie a chave como bearer token:
+
+```bash
+curl https://ipcrazy.com/api/v1/access \
+  -H "Authorization: Bearer ${IPCRAZY_API_KEY}"
+```
+
+Mantenha as chaves no seu servidor. Não as incorpore em código de navegador, aplicativos móveis ou repositórios públicos.
+
+## Respostas e erros
+
+Respostas bem-sucedidas envolvem o resultado em `data`. Toda resposta inclui um `trace_id`.
+
+Os erros seguem um único formato:
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Valid API key required",
+    "retryable": false
+  },
+  "trace_id": "9f2c7a8e-0000-4000-8000-000000000000"
+}
+```
+
+- Faça o tratamento condicional com base em `error.code`, não em `message`.
+- Tente novamente com backoff apenas quando `retryable` for `true`. Uma resposta `429` pode incluir um cabeçalho `Retry-After`.
+- Informe o `trace_id` ao entrar em contato com o suporte.
+
+## Endpoints
+
+<Card title="Verificar uma chave de API" icon="key" href="/pt/api-reference/access" horizontal>
+  `GET /api/v1/access`
+</Card>

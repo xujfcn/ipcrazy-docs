@@ -1,0 +1,47 @@
+---
+title: Résidentiel dynamique (au Go)
+description: Sorties résidentielles rotatives ou persistantes (1 à 120 min) précises au niveau de la ville dans 229 pays, facturées strictement au Go.
+---
+
+Le Résidentiel dynamique (au Go) achemine chaque requête via un pool mondial de connexions haut débit domestiques grand public réparti dans **229 pays et régions**. Utilisez la rotation par requête pour la collecte concurrente de données publiques, ou activez une **session persistante de 1 à 120 minutes** pour les parcours e-commerce en plusieurs étapes — le tout via la passerelle unifiée en marque blanche `gate.ipcrazy.com:2000`.
+
+## Caractéristiques en un coup d'œil
+
+| Paramètre | Spécification |
+| --- | --- |
+| **Passerelle** | `gate.ipcrazy.com:2000` (accès direct en marque blanche) |
+| **Couverture** | **229 pays et régions** avec ciblage par pays, État/province et ville |
+| **Protocoles** | `HTTP(S)` et `SOCKS5` (`socks5h://` recommandé pour le DNS distant) |
+| **Mode de session** | Rotation par requête ou sessions persistantes de **1 à 120 minutes** |
+| **Unité de facturation** | Forfaits de trafic prépayés en Go, valables **30 jours** chacun |
+| **Suivi de consommation** | Consommation quotidienne par sous-compte (UTC+8), exportable au format CSV |
+
+## Forfaits de trafic disponibles
+
+| Forfait | Volume | Validité | Tarif indicatif (USD) | Coût effectif |
+| --- | --- | --- | --- | --- |
+| `DYNAMIC_2GB_30D_V1` | 2 Go | 30 jours | **\$5.98** | \$2.99 / Go |
+| `DYNAMIC_10GB_30D_V1` | 10 Go | 30 jours | **\$21.90** | \$2.19 / Go |
+| `DYNAMIC_50GB_30D_V1` | 50 Go | 30 jours | **\$89.50** | \$1.79 / Go |
+| `DYNAMIC_100GB_30D_V1` | 100 Go | 30 jours | **\$169.00** | \$1.69 / Go |
+
+Les tarifs en vigueur sont toujours confirmés dans la console sous **Acheter des produits → IP dynamique** et sur la [page Tarifs](https://ipcrazy.com/fr/pricing).
+
+## Fonctionnement des lots de trafic
+
+- L'achat d'un forfait crédite son quota de Go sur votre sous-compte dynamique. Votre premier achat provisionne automatiquement le sous-compte.
+- Lorsque vous détenez plusieurs forfaits actifs, la consommation est déduite en priorité du lot qui **expire le plus tôt**.
+- Seuls les forfaits actifs et non expirés comptent dans le trafic disponible ; le trafic inutilisé expire à l'issue de sa fenêtre de 30 jours et n'est pas reporté.
+- Un sous-compte se met automatiquement en pause lorsque le trafic restant atteint zéro ou expire, et reprend immédiatement dès l'ajout de nouveau trafic.
+- Les chiffres de consommation incluent l'établissement des connexions, les handshakes TLS, la charge utile relayée et les nouvelles tentatives, et sont synchronisés depuis la télémétrie vérifiée du fournisseur réseau.
+
+<Note>
+  Les sessions persistantes visent à conserver une même sortie pendant la fenêtre choisie (1 à 120 minutes), mais ne garantissent pas une IP permanente. Pour une identité de compte durable, optez pour [ISP statique standard](/fr/products/static-residential), [ISP statique natif](/fr/products/static-native) ou [ISP natif opérateur](/fr/products/carrier-native). Pour les charges de plusieurs téraoctets (> 1 To/mois), consultez [Résidentiel bande passante illimitée](/fr/products/unlimited-residential).
+</Note>
+
+## Limites
+
+- La création de sous-comptes supplémentaires ou le transfert de trafic entre sous-comptes n'est pas disponible en libre-service.
+- Le trafic proxy circule directement de votre client vers `gate.ipcrazy.com:2000` ; ipcrazy n'intercepte pas le trafic et ne conserve aucun journal par requête — seule la consommation quotidienne agrégée est enregistrée.
+
+Étape suivante : [Générer les paramètres de connexion dynamique](/fr/guides/dynamic-connections).

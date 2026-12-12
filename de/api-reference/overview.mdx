@@ -1,0 +1,62 @@
+---
+title: API-Übersicht
+description: Mit einem ipcrazy-API-Schlüssel authentifizieren und Fehler korrekt behandeln.
+---
+
+Die ipcrazy-API verwendet API-Schlüssel, die in der Konsole erstellt werden. Derzeit ermöglicht die API Ihrer Anwendung zu **prüfen, ob ihr Schlüssel gültig ist**. Käufe, Wallet- und Proxy-Verwaltung erfolgen in der Konsole.
+
+<Warning>
+  Ein API-Schlüssel ist kein Proxy-Zugangsdatum. Er gewährt niemals Zugriff auf Proxys, und Proxy-Benutzernamen sowie -Passwörter funktionieren niemals als API-Schlüssel.
+</Warning>
+
+## Basis-URL
+
+```text
+https://ipcrazy.com
+```
+
+Alle Endpunkte liegen unter `/api/v1` und geben JSON zurück.
+
+## API-Schlüssel
+
+1. Bestätigen Sie Ihre E-Mail-Adresse. Nicht verifizierte Konten können keine Schlüssel erstellen.
+2. Öffnen Sie **API-Schlüssel** in der Konsole, vergeben Sie eine Bezeichnung und erstellen Sie den Schlüssel.
+3. Kopieren Sie den Schlüssel sofort. Er beginnt mit `ipc_live_` und wird **nur einmal angezeigt**.
+
+Sie können bis zu 10 aktive Schlüssel gleichzeitig halten. Widerrufen Sie einen Schlüssel in der Konsole, sobald er nicht mehr benötigt wird oder kompromittiert sein könnte; widerrufene Schlüssel verlieren sofort ihre Gültigkeit.
+
+Senden Sie den Schlüssel als Bearer-Token:
+
+```bash
+curl https://ipcrazy.com/api/v1/access \
+  -H "Authorization: Bearer ${IPCRAZY_API_KEY}"
+```
+
+Bewahren Sie Schlüssel ausschließlich auf Ihrem Server auf. Betten Sie sie niemals in Browser-Code, mobile Apps oder öffentliche Repositories ein.
+
+## Antworten und Fehler
+
+Erfolgreiche Antworten kapseln das Ergebnis in `data`. Jede Antwort enthält eine `trace_id`.
+
+Fehler folgen einem einheitlichen Schema:
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Valid API key required",
+    "retryable": false
+  },
+  "trace_id": "9f2c7a8e-0000-4000-8000-000000000000"
+}
+```
+
+- Werten Sie `error.code` aus, nicht `message`.
+- Wiederholen Sie Anfragen nur dann (mit Backoff), wenn `retryable` auf `true` steht. Eine `429`-Antwort kann einen `Retry-After`-Header enthalten.
+- Geben Sie bei Kontaktaufnahme mit dem Support stets die `trace_id` an.
+
+## Endpunkte
+
+<Card title="API-Schlüssel verifizieren" icon="key" href="/de/api-reference/access" horizontal>
+  `GET /api/v1/access`
+</Card>

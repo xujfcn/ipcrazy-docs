@@ -1,0 +1,49 @@
+---
+title: Conexões dinâmicas
+description: Gere dados de conexão para uma subconta residencial dinâmica.
+---
+
+Os dados de conexão residencial dinâmica são gerados sob demanda no console e roteados diretamente pelo nosso gateway white-label **`gate.ipcrazy.com:2000`**. Seu software se conecta diretamente ao gateway — o tráfego de proxy nunca passa pelo site ou pelos servidores do console da ipcrazy.
+
+## Pré-requisitos
+
+A página **Meus produtos → Residencial dinâmico** exibe o andamento da sua configuração. Você pode gerar dados de conexão quando todas as condições abaixo forem atendidas:
+
+- uma subconta dinâmica foi atribuída a você (sua primeira compra de tráfego cria a subconta);
+- a subconta possui tráfego disponível;
+- a subconta está ativa junto ao provedor de rede.
+
+## Gerar dados de conexão
+
+<Steps>
+  <Step title="Escolha uma subconta">
+    Abra **Meus produtos → Residencial dinâmico** e selecione uma subconta em **Dados de conexão**. Apenas subcontas ativas com tráfego restante são listadas.
+  </Step>
+  <Step title="Escolha uma região">
+    Deixe em **Qualquer região** ou segmente entre **229 países**, além de estado/província e cidade quando disponíveis.
+  </Step>
+  <Step title="Escolha o modo de IP">
+    - **Rotativo**: o IP de saída pode mudar entre requisições.
+    - **Sessão fixa**: mantém o mesmo IP de saída por 1 a 120 minutos.
+  </Step>
+  <Step title="Escolha um protocolo">
+    **HTTP** ou **SOCKS5**. O proxy HTTP também transporta destinos HTTPS.
+  </Step>
+  <Step title="Gere e copie">
+    O console exibe o host, a porta HTTP, a porta SOCKS5, o nome de usuário e a senha, além de exemplos prontos para executar em cURL, Python, Node.js, Go e Java.
+  </Step>
+</Steps>
+
+Os dados gerados correspondem às configurações selecionadas. Gere novos dados sempre que alterar a região, o modo de IP ou o protocolo.
+
+<Warning>
+  Os dados de conexão permanecem visíveis na página apenas até você ocultá-los, recarregar a página ou escolher outra subconta. Copie-os diretamente para o seu gerenciador de segredos ou ambiente do servidor.
+</Warning>
+
+## SOCKS5 e DNS
+
+Use `socks5h://` para que os nomes de host de destino sejam resolvidos remotamente no proxy (correspondendo ao comportamento do proxy HTTP). O esquema `socks5://` simples resolve o DNS na sua máquina local e pode causar vazamentos regionais de DNS. Verifique sua configuração a qualquer momento com nosso [Teste de Vazamento de DNS](https://ipcrazy.com/pt/tools/dns-leak-test) e nosso [Verificador de Proxy](https://ipcrazy.com/pt/tools/proxy-checker) gratuitos.
+
+## Consumo
+
+A seção **Meus produtos → Residencial dinâmico → Detalhes de uso** exibe o tráfego restante, as datas de vencimento dos pacotes e o consumo diário por subconta nos últimos 7 ou 30 dias (datas em UTC+8). É possível exportar em CSV. Como o tráfego de proxy não passa pela ipcrazy, logs por requisição não ficam disponíveis.

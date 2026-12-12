@@ -1,0 +1,62 @@
+---
+title: 소개
+description: 하나의 USD 지갑과 화이트라벨 게이트웨이로 관리하는 동적 IP(GB 종량제 및 무제한 대역폭)와 고정 ISP(스탠다드, 네이티브 및 통신사 네이티브) 프록시.
+---
+
+ipcrazy는 크로스보더 이커머스, 공개 데이터 파이프라인, 광고 검증 및 개발자를 위해 **2개 프록시 카테고리에 걸친 5개 전문 등급**을 제공합니다. USD 지갑을 충전하고 콘솔에서 필요한 등급을 구매한 뒤, 소프트웨어를 화이트라벨 게이트웨이(동적 주거용 `gate.ipcrazy.com:2000`, 고정 ISP `static.ipcrazy.com:6616`)에 직접 연결하기만 하면 됩니다. 프록시 트래픽은 ipcrazy의 웹사이트나 콘솔 서버를 절대 거치지 않습니다.
+
+## 제품군
+
+<CardGroup cols={2}>
+  <Card title="동적 주거용 (GB 종량제)" icon="arrows-rotate" href="/ko/products/dynamic-residential">
+    주(State) 및 도시 단위 타겟팅을 지원하는 229개 국가, 요청별 로테이션 또는 1~120분 스티키 세션. 2 GB당 $5.98부터 (30일 유효).
+  </Card>
+  <Card title="무제한 대역폭 주거용" icon="gauge-high" href="/ko/products/unlimited-residential">
+    미주, 아시아 및 유럽 클러스터 전반에서 GB 제한 없이 이용하는 10~1,000 Mbps 전용 주거용 대역폭.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={3}>
+  <Card title="스탠다드 고정 ISP" icon="house-signal" href="/ko/products/static-residential">
+    50개 지역, 7일 또는 30일 기간의 전용 고정 ISP 출구 IP. 7일당 $2.25부터.
+  </Card>
+  <Card title="네이티브 고정 ISP" icon="location-dot" href="/ko/products/static-native">
+    정확한 GeoIP 일치를 제공하는 79개 현지 할당 네이티브 지역, 7일·30일·90일 기간 지원. 7일당 $4.00부터.
+  </Card>
+  <Card title="통신사 네이티브 ISP" icon="shield-check" href="/ko/products/carrier-native">
+    미국 Tier-1 가정용 초고속 인터넷 통신사 ASN(예: Comcast), 7일·30일·90일 기간 지원. 7일당 $4.50부터.
+  </Card>
+</CardGroup>
+
+## 제품 선택 가이드
+
+| 카테고리 | 등급 | 커버리지 및 사양 | 과금 및 기준 가격 | 최적 활용 분야 |
+| --- | --- | --- | --- | --- |
+| **동적 IP** | [동적 주거용 (GB 종량제)](/ko/products/dynamic-residential) | 229개 국가(주 및 도시 타겟팅), 로테이션 또는 1~120분 스티키 | 2 GB `$5.98` / 10 GB `$21.90` / 50 GB `$89.50` / 100 GB `$169.00` (30일) | 가격 모니터링, SERP 추적, 광고 QA, 다지역 스크래핑 |
+| **동적 IP** | [무제한 대역폭](/ko/products/unlimited-residential) | 195+개 국가(국가 단위), 10~1,000 Mbps 전용 대역폭 | 맞춤형 Mbps × 1 / 3 / 30 / 90 / 180일 (GB 상한 없음) | 멀티 TB 웹 크롤링, AI 코퍼스 수집, 미디어 파이프라인 |
+| **고정 IP** | [스탠다드 고정 ISP](/ko/products/static-residential) | 50개 지역, 전용 고정 ISP 출구 | `$2.25 / 7일` 또는 `$4.49 / 30일`부터 (수량 구간별 할인) | 일반 스토어프런트 로그인, 허용 목록(Allowlist) API, QA |
+| **고정 IP** | [네이티브 고정 ISP](/ko/products/static-native) | 79개 네이티브 지역(미국 주요 도시 포함), 일관된 GeoIP | `$4.00–$10.00 / 7일`, `$8.00–$20.00 / 30일`, `$24.00–$60.00 / 90일` | TikTok, Amazon, Meta, Shopify 및 멀티 스토어 운영 |
+| **고정 IP** | [통신사 네이티브 ISP](/ko/products/carrier-native) | 미국 Tier-1 가정용 초고속 인터넷 통신사 ASN | `$4.50 / 7일`, `$9.00 / 30일`, `$27.00 / 90일` | 핵심 광고 계정, 결제 포털 및 엄격한 리스크 관리 업무 |
+
+어떤 등급이 적합한지 잘 모르시겠나요? 콘솔의 **프록시 어드바이저**를 사용하거나 무료 [IP 도구 모음](https://ipcrazy.com/ko/tools)(IP 조회, 16-DNSBL 블랙리스트 검사, 프록시 체커, WebRTC/DNS 유출 테스트)으로 현재 설정을 점검해 보세요.
+
+## 이용 방법
+
+<Steps>
+  <Step title="계정 생성">
+    [ipcrazy.com](https://ipcrazy.com/ko/dashboard)에서 이메일 및 비밀번호, Google 또는 GitHub OAuth로 가입합니다.
+  </Step>
+  <Step title="USD 지갑 충전">
+    PayPal, USDT (TRC20), Alipay 또는 WeChat Pay로 결제합니다. 모든 잔액, 견적 및 주문은 미국 달러(USD)로 정산됩니다.
+  </Step>
+  <Step title="동적 또는 고정 IP 구매">
+    콘솔에서 동적 IP 또는 고정 IP를 선택합니다. 주문 금액은 지갑에서 차감되어 자동으로 제공되며, 충전 및 구매 시 이메일 알림이 발송됩니다.
+  </Step>
+  <Step title="HTTP(S) 또는 SOCKS5로 연결">
+    화이트라벨 게이트웨이 인증 정보(`gate.ipcrazy.com:2000` 또는 `static.ipcrazy.com:6616`)를 복사한 뒤 `https://ipcrazy.com/api/v1/ip`로 연결 상태를 확인합니다.
+  </Step>
+</Steps>
+
+<Card title="빠른 시작" icon="rocket" href="/ko/quickstart" horizontal>
+  약 5분 만에 첫 번째 HTTP(S) 또는 SOCKS5 프록시 요청을 보내 보세요.
+</Card>

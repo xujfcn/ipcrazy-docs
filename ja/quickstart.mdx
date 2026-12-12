@@ -1,0 +1,44 @@
+---
+title: クイックスタート
+description: アカウント登録から最初のHTTP(S)またはSOCKS5プロキシリクエストの疎通確認までの手順。
+---
+
+<Steps>
+  <Step title="アカウントの作成と認証">
+    [ipcrazy.com](https://ipcrazy.com/ja/dashboard) にアクセスし、メールアドレスとパスワード、**Google**、または**GitHub** OAuthで登録します。メールアドレス認証を完了すると、APIキー管理機能や取引・セキュリティ通知メール（チャージ、注文、パスワード変更など）が有効になります。
+  </Step>
+  <Step title="USDウォレットにチャージ">
+    コンソールで**ウォレット**を開き、希望金額を選択して **PayPal**、**USDT (TRC20)**、**Alipay**、または **WeChat Pay** で決済します。決済が確認されるとUSD残高へ自動的に反映されます。詳細は[ウォレットと注文](/ja/guides/wallet-and-orders)をご覧ください。
+  </Step>
+  <Step title="動的IPまたは静的IPを購入">
+    **製品を購入**を開き、カテゴリを選択します。
+
+    - **動的IP**：**動的レジデンシャル（GB課金）**（`2 / 10 / 50 / 100 GB`、有効期間30日間）を選択するか、**無制限帯域**（`10–1,000 Mbps`）についてサポートへお問い合わせください。
+    - **静的IP**：**スタンダード静的ISP**（`50地域`、7/30日間）、**ネイティブ静的ISP**（`79地域`、7/30/90日間）、または**キャリアネイティブISP**（`米国Tier-1 ASN`、7/30/90日間）を選び、地域・数量・利用期間を指定します。
+
+    注文はUSDウォレットから支払われます。静的IPの在庫は期間ごとにリアルタイムで確認され、万が一割り当てられなかった数量分の代金は自動的にウォレットへ返金されます。
+  </Step>
+  <Step title="ホワイトラベルゲートウェイの認証情報をコピー">
+    - **動的IP**：**マイ製品 → 動的IP** を開き、サブアカウント、対象地域、セッションモード（ローテーションまたは1〜120分スティッキー）、プロトコル（`HTTP` または `SOCKS5`）を選択して、`gate.ipcrazy.com:2000` 用の認証情報を生成します。詳細は[動的プロキシの接続方法](/ja/guides/dynamic-connections)をご覧ください。
+    - **静的IP**：**マイ製品 → 静的IP**（スタンダード / ネイティブ / キャリアネイティブ）を開き、**認証情報**をクリックして専用の `static.ipcrazy.com:6616` エンドポイント認証情報を確認します。詳細は[静的IPの管理](/ja/guides/static-ips)をご覧ください。
+  </Step>
+  <Step title="テストリクエストの送信と環境チェック">
+    認証情報を環境変数に設定し、出口IPの疎通テストを実行します。
+
+    ```bash
+    # Dynamic residential gateway (gate.ipcrazy.com:2000) or Static ISP (static.ipcrazy.com:6616)
+    curl --proxy "http://${PROXY_HOST}:${PROXY_PORT}" \
+      --proxy-user "${PROXY_USERNAME}:${PROXY_PASSWORD}" \
+      --max-time 30 --fail --silent --show-error \
+      "https://ipcrazy.com/api/v1/ip"
+    ```
+
+    SOCKS5を使用する場合は、プロキシ側でリモートDNS解決を行うために `socks5h://` を指定してください。また、無料の[IPツールスイート](https://ipcrazy.com/ja/tools)を使えば、レイテンシ、出口地域、DNSBLブラックリスト、WebRTC/DNSリークも確認できます。他言語の実装例は[コード例](/ja/guides/code-examples)をご覧ください。
+  </Step>
+</Steps>
+
+<Warning>
+  プロキシのパスワードはソースコード、スクリーンショット、分析ツール、サポートへの問い合わせメッセージに含めないでください。コンソールは認証情報をオンデマンドで取得しており、ブラウザストレージには保存しません。
+</Warning>
+
+上記のシェル例はPOSIX準拠シェル（Bash / zsh）を前提としています。
