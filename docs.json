@@ -19,7 +19,7 @@
     "dark": "/logo/dark.svg",
     "href": "https://ipcrazy.com"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/favicon.ico",
   "api": {
     "playground": {
       "display": "interactive"
