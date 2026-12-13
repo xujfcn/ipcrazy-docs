@@ -8,7 +8,7 @@ description: Von der Kontoregistrierung bis zu Ihrer ersten verifizierten HTTP(S
     Registrieren Sie sich auf [ipcrazy.com](https://ipcrazy.com/de/dashboard) per E-Mail & Passwort, **Google** oder **GitHub** OAuth. Bestätigen Sie Ihre E-Mail-Adresse, um die API-Schlüsselverwaltung sowie Sicherheits- und Transaktions-E-Mails (Aufladungen, Bestellungen und Passwortänderungen) freizuschalten.
   </Step>
   <Step title="USD-Wallet aufladen">
-    Öffnen Sie in der Konsole **Wallet**, wählen Sie einen Betrag und bezahlen Sie per **PayPal**, **USDT (TRC20)**, **Alipay** oder **WeChat Pay**. Ihr USD-Guthaben wird nach Zahlungsbestätigung automatisch aktualisiert. Siehe [Wallet und Bestellungen](/de/guides/wallet-and-orders).
+    Öffnen Sie in der Konsole **Wallet**, wählen Sie einen Betrag und bezahlen Sie per **PayPal**, **USDT (TRC20)**, **Alipay** oder **WeChat Pay** – oder lösen Sie direkt im **Wallet** einen **Einlösecode** ein. Ihr USD-Guthaben wird nach Bestätigung automatisch aktualisiert. Siehe [Wallet und Bestellungen](/de/guides/wallet-and-orders).
   </Step>
   <Step title="Dynamische oder statische IP kaufen">
     Öffnen Sie **Produkte kaufen** und wählen Sie Ihre Kategorie:
@@ -33,7 +33,14 @@ description: Von der Kontoregistrierung bis zu Ihrer ersten verifizierten HTTP(S
       "https://ipcrazy.com/api/v1/ip"
     ```
 
-    Verwenden Sie bei SOCKS5 das Schema `socks5h://`, damit DNS-Anfragen remote über den Proxy aufgelöst werden. Latenz, Exit-Region, DNSBL-Blacklists sowie WebRTC-/DNS-Leaks können Sie zusätzlich in unserer kostenlosen [IP-Tools-Suite](https://ipcrazy.com/de/tools) prüfen. Beispiele für weitere Programmiersprachen finden Sie unter [Codebeispiele](/de/guides/code-examples).
+    Verwenden Sie bei SOCKS5 das Schema `socks5h://`, damit DNS-Anfragen remote über den Proxy aufgelöst werden. Latenz, Exit-Region, DNSBL-Blacklists sowie WebRTC-/DNS-Leaks können Sie zusätzlich in unserer kostenlosen [IP-Tools-Suite](https://ipcrazy.com/de/tools) prüfen oder direkt im Terminal mit unserer Open-Source-CLI **[`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor)** auf Latenz, ASN-/Hosting-Flags und Leak-Warnungen testen:
+
+    ```bash
+    pip install "git+https://github.com/ipcrazy-com/proxy-doctor.git"
+    proxy-doctor "socks5h://${PROXY_USERNAME}:${PROXY_PASSWORD}@${PROXY_HOST}:${PROXY_PORT}"
+    ```
+
+    Beispiele für weitere Programmiersprachen finden Sie unter [Codebeispiele](/de/guides/code-examples).
   </Step>
 </Steps>
 

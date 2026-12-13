@@ -8,7 +8,7 @@ description: Do cadastro da conta até sua primeira requisição de proxy HTTP(S
     Cadastre-se em [ipcrazy.com](https://ipcrazy.com/pt/dashboard) usando e-mail e senha, **Google** ou **GitHub** OAuth. Verifique seu endereço de e-mail para liberar o gerenciamento de chaves de API e os e-mails transacionais de segurança (recargas, pedidos e alterações de senha).
   </Step>
   <Step title="Recarregue sua carteira em USD">
-    Abra **Carteira** no console, escolha um valor e pague via **PayPal**, **USDT (TRC20)**, **Alipay** ou **WeChat Pay**. Seu saldo em USD é atualizado automaticamente assim que o pagamento é confirmado. Veja [Carteira e pedidos](/pt/guides/wallet-and-orders).
+    Abra **Carteira** no console, escolha um valor e pague via **PayPal**, **USDT (TRC20)**, **Alipay** ou **WeChat Pay** — ou resgate um **Código de resgate** diretamente em **Carteira**. Seu saldo em USD é atualizado automaticamente assim que o pagamento ou resgate é confirmado. Veja [Carteira e pedidos](/pt/guides/wallet-and-orders).
   </Step>
   <Step title="Compre IP Dinâmico ou IP Estático">
     Abra **Comprar produtos** e escolha sua categoria:
@@ -33,7 +33,14 @@ description: Do cadastro da conta até sua primeira requisição de proxy HTTP(S
       "https://ipcrazy.com/api/v1/ip"
     ```
 
-    Para SOCKS5, use `socks5h://` para que o DNS seja resolvido remotamente no proxy. Você também pode testar latência, região de saída, blacklists DNSBL e vazamentos WebRTC/DNS na nossa [Suíte de Ferramentas de IP](https://ipcrazy.com/pt/tools) gratuita. Mais linguagens estão disponíveis em [Exemplos de código](/pt/guides/code-examples).
+    Para SOCKS5, use `socks5h://` para que o DNS seja resolvido remotamente no proxy. Você também pode testar latência, região de saída, blacklists DNSBL e vazamentos WebRTC/DNS na nossa [Suíte de Ferramentas de IP](https://ipcrazy.com/pt/tools) gratuita, ou executar nossa CLI open-source [`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor) pelo terminal para verificar latência, sinalizadores de ASN/hosting e alertas de vazamento:
+
+    ```bash
+    pip install "git+https://github.com/ipcrazy-com/proxy-doctor.git"
+    proxy-doctor "socks5h://${PROXY_USERNAME}:${PROXY_PASSWORD}@${PROXY_HOST}:${PROXY_PORT}"
+    ```
+
+    Mais linguagens estão disponíveis em [Exemplos de código](/pt/guides/code-examples).
   </Step>
 </Steps>
 

@@ -8,7 +8,7 @@ description: De la création de compte à votre première requête proxy HTTP(S)
     Inscrivez-vous sur [ipcrazy.com](https://ipcrazy.com/fr/dashboard) par e-mail et mot de passe, ou via OAuth **Google** ou **GitHub**. Vérifiez votre adresse e-mail pour débloquer la gestion des clés API et les e-mails de sécurité transactionnels (rechargements, commandes et modifications de mot de passe).
   </Step>
   <Step title="Recharger votre portefeuille USD">
-    Ouvrez **Portefeuille** dans la console, choisissez un montant et payez via **PayPal**, **USDT (TRC20)**, **Alipay** ou **WeChat Pay**. Votre solde USD est mis à jour automatiquement dès confirmation du paiement. Voir [Portefeuille et commandes](/fr/guides/wallet-and-orders).
+    Ouvrez **Portefeuille** dans la console, choisissez un montant et payez via **PayPal**, **USDT (TRC20)**, **Alipay** ou **WeChat Pay** — ou utilisez un **code de recharge** directement dans **Portefeuille**. Votre solde USD est mis à jour automatiquement dès confirmation du paiement ou de l'activation du code. Voir [Portefeuille et commandes](/fr/guides/wallet-and-orders).
   </Step>
   <Step title="Acheter une IP dynamique ou statique">
     Ouvrez **Acheter des produits** et sélectionnez votre catégorie :
@@ -33,7 +33,14 @@ description: De la création de compte à votre première requête proxy HTTP(S)
       "https://ipcrazy.com/api/v1/ip"
     ```
 
-    Pour SOCKS5, utilisez `socks5h://` afin que la résolution DNS s'effectue à distance côté proxy. Vous pouvez également tester la latence, la région de sortie, les listes noires DNSBL et les fuites WebRTC/DNS dans notre [Suite d'outils IP](https://ipcrazy.com/fr/tools) gratuite. D'autres langages sont disponibles dans [Exemples de code](/fr/guides/code-examples).
+    Pour SOCKS5, utilisez `socks5h://` afin que la résolution DNS s'effectue à distance côté proxy. Vous pouvez également tester la latence, la région de sortie, les listes noires DNSBL et les fuites WebRTC/DNS dans notre [Suite d'outils IP](https://ipcrazy.com/fr/tools) gratuite, ou exécuter notre outil CLI open source [`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor) depuis le terminal pour vérifier la latence, les indicateurs ASN/hébergement et les alertes de fuite :
+
+    ```bash
+    pip install "git+https://github.com/ipcrazy-com/proxy-doctor.git"
+    proxy-doctor "socks5h://${PROXY_USERNAME}:${PROXY_PASSWORD}@${PROXY_HOST}:${PROXY_PORT}"
+    ```
+
+    D'autres langages sont disponibles dans [Exemples de code](/fr/guides/code-examples).
   </Step>
 </Steps>
 

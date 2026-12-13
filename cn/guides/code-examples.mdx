@@ -184,3 +184,8 @@ proxy := &url.URL{
 - 每个请求都设置超时，并在程序中处理 HTTP 状态码。
 - 限制并发，对临时错误使用退避重试。
 - 把凭证保存在密钥管理工具或服务器环境变量中，不要提交到代码仓库。
+
+## 开源 CLI 与更多示例
+
+- [`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor) — 开源异步命令行工具，支持批量测试 HTTP(S)/SOCKS5 延迟（`p50/p95`）、出口 ASN/机房标记及泄漏告警。
+- [`ipcrazy-proxy-examples`](https://github.com/ipcrazy-com/ipcrazy-proxy-examples) — 可直接运行的工程模板，涵盖 Python（`httpx`、`Scrapy`）、Node.js（`undici`）与 `Playwright`。

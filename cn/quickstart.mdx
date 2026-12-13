@@ -8,7 +8,7 @@ description: 从注册账号到发出第一次 HTTP(S) / SOCKS5 代理请求与�
     前往 [ipcrazy.com](https://ipcrazy.com/zh/dashboard) 通过邮箱密码、**Google** 或 **GitHub** 注册登录。完成邮箱验证后可开启 API Key 管理，并接收充值到账、订单扣款及修改密码等安全邮件提醒。
   </Step>
   <Step title="为美元钱包充值">
-    在控制台打开 **钱包**，选择充值金额并任选 **PayPal**、**USDT（TRC20）**、**支付宝** 或 **微信支付（KyrenPay）** 完成付款。渠道确认到账后美元余额自动入账。详见 [钱包与订单](/cn/guides/wallet-and-orders)。
+    在控制台打开 **钱包**，选择充值金额并任选 **PayPal**、**USDT（TRC20）**、**支付宝** 或 **微信支付（KyrenPay）** 完成付款，也可以在 **钱包** 中直接使用 **兑换码** 兑换美元余额。确认到账后美元余额自动入账。详见 [钱包与订单](/cn/guides/wallet-and-orders)。
   </Step>
   <Step title="选购动态 IP 或静态 IP">
     在控制台进入 **选购产品**，先选择大类再按档位下单：
@@ -33,7 +33,14 @@ description: 从注册账号到发出第一次 HTTP(S) / SOCKS5 代理请求与�
       "https://ipcrazy.com/api/v1/ip"
     ```
 
-    使用 SOCKS5 时请务必写成 `socks5h://` 以强制远端 DNS 解析。上线前建议顺手用免费 [IP 诊断工具](https://ipcrazy.com/zh/tools) 完成代理测速、16 项黑名单与 WebRTC/DNS 泄漏检测。更多语言示例见 [代码示例](/cn/guides/code-examples)。
+    使用 SOCKS5 时请务必写成 `socks5h://` 以强制远端 DNS 解析。上线前建议顺手用免费 [IP 诊断工具](https://ipcrazy.com/zh/tools) 完成代理测速、16 项黑名单与 WebRTC/DNS 泄漏检测，也可以在终端直接运行开源 CLI **[`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor)** 检测延迟、ASN/机房标记与泄漏告警：
+
+    ```bash
+    pip install "git+https://github.com/ipcrazy-com/proxy-doctor.git"
+    proxy-doctor "socks5h://${PROXY_USERNAME}:${PROXY_PASSWORD}@${PROXY_HOST}:${PROXY_PORT}"
+    ```
+
+    更多语言示例见 [代码示例](/cn/guides/code-examples)。
   </Step>
 </Steps>
 

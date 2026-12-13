@@ -185,3 +185,8 @@ proxy := &url.URL{
 - 同時接続数を制御し、一時的なエラーに対してバックオフ付きのリトライ処理を実装してください。
 - 認証情報はシークレットマネージャーまたはサーバー環境変数に保管し、リポジトリには絶対にコミットしないでください。
 
+## オープンソースCLIと追加のコード例
+
+- [`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor) — HTTP(S)/SOCKS5のレイテンシ（`p50/p95`）、出口ASN／ホスティングフラグ、リーク警告を一括テストできるオープンソースの非同期CLI。
+- [`ipcrazy-proxy-examples`](https://github.com/ipcrazy-com/ipcrazy-proxy-examples) — Python（`httpx`、`Scrapy`）、Node.js（`undici`）、および `Playwright` 向けの実行可能なテンプレート集。
+

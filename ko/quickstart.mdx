@@ -8,7 +8,7 @@ description: 계정 등록부터 첫 번째 검증된 HTTP(S) 또는 SOCKS5 프�
     [ipcrazy.com](https://ipcrazy.com/ko/dashboard)에서 이메일 및 비밀번호, **Google** 또는 **GitHub** OAuth로 가입합니다. 이메일 주소를 인증하면 API 키 관리 기능과 거래·보안 알림 이메일(충전, 주문, 비밀번호 변경)이 활성화됩니다.
   </Step>
   <Step title="USD 지갑 충전">
-    콘솔에서 **지갑**을 열고 금액을 선택한 뒤 **PayPal**, **USDT (TRC20)**, **Alipay** 또는 **WeChat Pay**로 결제합니다. 결제가 확인되면 USD 잔액이 자동으로 반영됩니다. 자세한 내용은 [지갑 및 주문](/ko/guides/wallet-and-orders)을 참고하세요.
+    콘솔에서 **지갑**을 열고 금액을 선택한 뒤 **PayPal**, **USDT (TRC20)**, **Alipay** 또는 **WeChat Pay**로 결제하거나, **지갑**에서 **리딤 코드**를 등록할 수 있습니다. 결제 확인 또는 코드 등록 즉시 USD 잔액이 자동으로 반영됩니다. 자세한 내용은 [지갑 및 주문](/ko/guides/wallet-and-orders)을 참고하세요.
   </Step>
   <Step title="동적 또는 고정 IP 구매">
     **제품 구매**를 열고 원하는 카테고리를 선택합니다.
@@ -33,7 +33,14 @@ description: 계정 등록부터 첫 번째 검증된 HTTP(S) 또는 SOCKS5 프�
       "https://ipcrazy.com/api/v1/ip"
     ```
 
-    SOCKS5를 사용하는 경우 DNS가 프록시 측에서 원격으로 확인되도록 `socks5h://`를 사용하세요. 또한 무료 [IP 도구 모음](https://ipcrazy.com/ko/tools)에서 지연 시간, 출구 지역, DNSBL 블랙리스트 및 WebRTC/DNS 유출 여부를 테스트할 수 있습니다. 다른 프로그래밍 언어 예제는 [코드 예제](/ko/guides/code-examples)에서 확인하세요.
+    SOCKS5를 사용하는 경우 DNS가 프록시 측에서 원격으로 확인되도록 `socks5h://`를 사용하세요. 또한 무료 [IP 도구 모음](https://ipcrazy.com/ko/tools)에서 지연 시간, 출구 지역, DNSBL 블랙리스트 및 WebRTC/DNS 유출 여부를 테스트하거나, 터미널에서 오픈소스 CLI [`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor)를 실행해 지연 시간, ASN/호스팅 플래그 및 유출 경고를 점검할 수 있습니다.
+
+    ```bash
+    pip install "git+https://github.com/ipcrazy-com/proxy-doctor.git"
+    proxy-doctor "socks5h://${PROXY_USERNAME}:${PROXY_PASSWORD}@${PROXY_HOST}:${PROXY_PORT}"
+    ```
+
+    다른 프로그래밍 언어 예제는 [코드 예제](/ko/guides/code-examples)에서 확인하세요.
   </Step>
 </Steps>
 
