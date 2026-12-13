@@ -76,6 +76,10 @@
                   "href": "https://ipcrazy.com/blog"
                 },
                 {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
+                },
+                {
                   "label": "hi@ipcrazy.com",
                   "href": "mailto:hi@ipcrazy.com"
                 }
@@ -188,6 +192,10 @@
                 {
                   "label": "Blog",
                   "href": "https://ipcrazy.com/es/blog"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
                 },
                 {
                   "label": "hi@ipcrazy.com",
@@ -304,6 +312,10 @@
                   "href": "https://ipcrazy.com/de/blog"
                 },
                 {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
+                },
+                {
                   "label": "hi@ipcrazy.com",
                   "href": "mailto:hi@ipcrazy.com"
                 }
@@ -416,6 +428,10 @@
                 {
                   "label": "Blog",
                   "href": "https://ipcrazy.com/fr/blog"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
                 },
                 {
                   "label": "hi@ipcrazy.com",
@@ -532,6 +548,10 @@
                   "href": "https://ipcrazy.com/ja/blog"
                 },
                 {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
+                },
+                {
                   "label": "hi@ipcrazy.com",
                   "href": "mailto:hi@ipcrazy.com"
                 }
@@ -644,6 +664,10 @@
                 {
                   "label": "Blog",
                   "href": "https://ipcrazy.com/pt/blog"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
                 },
                 {
                   "label": "hi@ipcrazy.com",
@@ -760,6 +784,10 @@
                   "href": "https://ipcrazy.com/zh/blog"
                 },
                 {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
+                },
+                {
                   "label": "hi@ipcrazy.com",
                   "href": "mailto:hi@ipcrazy.com"
                 }
@@ -872,6 +900,10 @@
                 {
                   "label": "블로그",
                   "href": "https://ipcrazy.com/ko/blog"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/ipcrazy-com"
                 },
                 {
                   "label": "hi@ipcrazy.com",
