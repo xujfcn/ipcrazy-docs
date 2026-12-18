@@ -16,6 +16,18 @@ HOST:PORT:USERNAME:PASSWORD
 
 Connection details are fetched live only when you ask for them. They are not stored by ipcrazy or in your browser, and reloading the page hides them. Your software connects to the proxy address directly.
 
+<Warning>
+  **Enter the Proxy Server host (`static.ipcrazy.com:6616`), not the Exit IP**: Your browser, antidetect profile, or script must connect to `static.ipcrazy.com:6616` with your username and password. The assigned **Exit IP** shown in the list is the fixed outbound address seen by target websites (for verification or allowlisting)—entering it as the proxy host will fail to connect.
+</Warning>
+
+## Traffic, bandwidth, devices & network scope
+
+- **Unmetered traffic**: Static IPs include unmetered data transfer for the entire term—zero per-GB fees and no separate traffic package required.
+- **Bandwidth**: Guaranteed **≥5 Mbps** per IP (typical real-world throughput is **15–50 Mbps** download / **10+ Mbps** upload). Bandwidth is fixed and cannot be custom-selected on static tiers; use [Unlimited Bandwidth Residential](/products/unlimited-residential) for selectable `10–1,000 Mbps`.
+- **Concurrent devices**: Unlimited concurrent devices per IP.
+- **Protocols & SMTP**: Native `HTTP(S)` and `SOCKS5`; outbound SMTP ports (`25`, `465`, `587`) are blocked.
+- **Network environment**: Requires an overseas network environment (does not support direct connection from Mainland China).
+
 ## Renew
 
 Select one or more IPs, choose **Renew selected**, pick a term and confirm. The renewal is paid from your wallet.

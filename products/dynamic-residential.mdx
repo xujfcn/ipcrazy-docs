@@ -43,5 +43,7 @@ Live prices are always confirmed in the console under **Buy products → Dynamic
 
 - Creating additional sub-accounts or transferring traffic between sub-accounts is not self-service.
 - Proxy traffic flows directly from your client to `gate.ipcrazy.com:2000`; ipcrazy does not intercept traffic or store per-request logs—only daily aggregated usage is recorded.
+- Outbound SMTP ports (`25`, `465`, `587`) are blocked across all proxy exits for anti-spam compliance.
+- Requires an overseas network environment (does not support direct connections from Mainland China).
 
 Next: [Generate dynamic connection details](/guides/dynamic-connections).

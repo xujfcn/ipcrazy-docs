@@ -40,6 +40,17 @@ ipcrazy provides **two proxy categories across five specialized tiers** for cros
 
 Not sure which tier fits? Use the console's **Proxy advisor**, check your current setup with our free [IP Tools Suite](https://ipcrazy.com/tools) (IP Lookup, 16-DNSBL Blacklist Check, Proxy Checker, and WebRTC/DNS Leak Tests), or run our open-source CLI [`proxy-doctor`](https://github.com/ipcrazy-com/proxy-doctor) and code repositories on [`github.com/ipcrazy-com`](https://github.com/ipcrazy-com).
 
+## Key specifications & network requirements
+
+- **Static ISP is unmetered with unlimited devices**: All three Static ISP tiers are billed strictly by IP quantity and term (`7 / 30 / 90 days`) with **zero per-GB traffic charges** and no extra traffic pack required. Each static IP allows unlimited concurrent devices and retains the exact same exit IP when renewed before expiry.
+- **Static bandwidth & custom Mbps selection**: Each static IP guarantees **≥5 Mbps** (typically **15–50 Mbps** download and **10+ Mbps** upload in real-world tests depending on route and target). **Bandwidth is fixed on Static ISP and cannot be custom-selected**; choose [Unlimited Bandwidth Residential](/products/unlimited-residential) if you need custom **10–1,000 Mbps** dedicated throughput.
+- **Proxy gateway host vs. assigned Exit IP**: Always configure clients with the white-label gateway host (`gate.ipcrazy.com:2000` for dynamic, `static.ipcrazy.com:6616` for static) plus username and password. The assigned **Exit IP** shown in the static list is your outbound address (for verification/allowlists)—**do not enter the Exit IP as the proxy host**.
+- **Protocols & blocked ports**: Every tier natively supports `HTTP(S)` and `SOCKS5` (`socks5h://` recommended for remote DNS). Outbound SMTP mail ports (`25`, `465`, `587`) are blocked across all proxies for anti-spam compliance.
+
+<Warning>
+  **Overseas network environment required (no direct Mainland China access)**: ipcrazy provides B2B overseas HTTP(S) and SOCKS5 proxy infrastructure for cross-border operations and authorized public-data workloads. Clients must connect from an overseas network environment (such as an overseas cloud server, workstation, or corporate network with international egress). Direct connections from Mainland China are not supported, and the service is not intended for general personal internet access.
+</Warning>
+
 ## How it works
 
 <Steps>
